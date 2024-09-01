@@ -38,6 +38,24 @@ Form[]      Property UD_ModifiersDataForm4    auto
 #### Event processing
 
 #### List of events
+```papyrus
+Function GameLoaded()
+Function TimeUpdateSecond(Float afTime)
+Function TimeUpdateHour(Float afMult)
+Function Orgasm()
+Function DeviceLocked()
+Function DeviceUnlocked()
+Function MinigameStarted(UD_CustomDevice_RenderScript akMinigameDevice)
+Function MinigameEnded(UD_CustomDevice_RenderScript akMinigameDevice)
+Function WeaponHit(Weapon akWeapon, Float afDamage)
+Function SpellHit(Form akSpell, Float afDamage)
+Function SpellCast(Spell akSpell)
+Function ConditionLoss(Int aiCondition)
+Function StatEvent(String asStatName, Int aiStatValue)
+Function Sleep(Float afDuration, Bool abInterrupted)
+Function ActorAction(Int aiActorAction, Form akSource)
+Function KillMonitor(ObjectReference akVictim, Int aiCrimeStatus)
+```
 
 ## Custom modifiers
 
