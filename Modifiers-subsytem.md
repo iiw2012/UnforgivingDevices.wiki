@@ -196,12 +196,29 @@ Example:
 
 #### UD_Modifier_HMA
 ```
+NameFull:   Hour Manifest
+NameAlias:  HMA
 
+There is chance that wearer will be every hour locked in new manifested device
+
+Parameters:
+    [0]     Int     Chance to summon and lock random device (see UDCustomDeviceMain::ManifestDevices) on the wearer every hour.
+                        
+    [1]     Int     (optional) Number of devices to summon
+                    Default value: 1
 ```
 
 #### UD_Modifier_Loose
 ```
+NameFull:   Loose
+NameAlias:  LOS
 
+Device is loose, allowing to wearer to struggle from it even when they have tied hands
+
+Parameters:
+    [0]     Float   (optional) The accessibility of the device (0.0 - 1.0). Used to check accessibility in 
+                    UD_CustomDevice_RenderScript::getAccesibility
+                    Default value: 0.0
 ```
 
 #### UD_Modifier_LootGold
@@ -235,7 +252,33 @@ Example:
 
 #### UD_Modifier_LootItem
 ```
+NameFull:   Loot Item
+NameAlias:  LI
 
+Upon release from the device, the actor will receive items as a reward
+
+Parameters:
+    [0]     Int     (optional) Number of items from Form1 to award
+                    Default value: 1
+                    
+    [1]     Int     (optional) Number of items from Form2 to award
+                    Default value: 1
+                        
+    [2]     Int     (optional) Number of items from Form3 to award
+                    Default value: 1
+                    
+    [3]     Int     (optional) Number of items from Form4 to award
+                    Default value: 1
+
+Form arguments:
+    Form1           Item the actor will receive
+    Form2           Item the actor will receive
+    Form3           Item the actor will receive
+    Form4           Item the actor will receive
+        
+Example:
+    1               Reward actor with 1x Form1,Form2,Form3 (if filled)
+    1,2,3           Reward actor with 1x Form1, 2x Form2, 3x Form3 (if filled)
 ```
 
 #### UD_Modifier_Midas
@@ -264,17 +307,39 @@ Example:
 ```
 #### UD_Modifier_OMA
 ```
+NameFull:   Orgasm Manifest
+NameAlias:  OMA
 
+Everytime wearer orgasms, there is chance that device will manifest
+
+Parameters:
+    [0]     Int     Chance to summon and lock random device (see UDCustomDeviceMain::ManifestDevices) on the wearer after orgasm.
+                    
+    [1]     Int     (optional) Number of devices to summon
+                    Default value: 1
 ```
 
 #### UD_Modifier_Regen
 ```
+NameFull:   Regeneration
+NameAlias:  REG
 
+Device will slowly repair itself
+
+Parameters:
+    [0]     Float   Regeneration ability per game day
 ```
 
 #### UD_Modifier_Sentient
 ```
+NameFull:   Sentient
+NameAlias:  SNT
 
+Device is sentient, and can activate other devices when in danger
+
+Parameters:
+    [0]     Int     How sentient is this device (0 - 100)
+                    Default value: 0
 ```
 ## Combo modifiers
 
