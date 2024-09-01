@@ -115,36 +115,135 @@ NameAlias:  CLO
 Devices locks can get randomely jammed over time or when wearer is attacked
 
 Parameters:
-    [0]     Int     Chance to get jammed lock every hour
+    [0]     Float   (optional) Chance to get jammed lock every hour
+                    Default value: 0.0 % per hour
 
-    [1]     Int     Chance to get jammed lock when hit with a weapon
+    [1]     Float   (optional) Chance to get jammed lock when hit with a weapon
+                    Default value: 0.0 % per hit
+                        
+    [2]     Float   (optional) Chance that the lock will jam, proportional to the damage taken
+                    Default value: 0.0 % per damage point
 ```
 #### UD_Modifier_Demanding
+```
+NameFull:   Demanding
+NameAlias:  DEM
 
+Wearer have to pay for every escape attempt
+
+Parameters:
+    [0]     Int     (optional) Minimum value of coefficient A (absolute value)
+                    Default value: 0
+                        
+    [1]     Int     (optional) Maximum value of coefficient A (absolute value)
+                    Default value: Parameter [0]
+                        
+    [2]     Int     (optional) Minimum value of coefficient B (proportional to device level)
+                    Default value: 0
+                        
+    [3]     Int     (optional) Maximum value of coefficient B (proportional to device level)
+                    Default value: Parameter [2]
+    
+Example:
+    GoldVaue = A + B * <level>
+    where A and B are in ranges defined by parameters above
+```
 #### UD_Modifier_Destroy
+```
 
+```
 #### UD_Modifier_Evolve
+```
+
+```
 
 #### UD_Modifier_Heal
+```
+
+```
 
 #### UD_Modifier_HMA
+```
+
+```
 
 #### UD_Modifier_Loose
+```
+
+```
 
 #### UD_Modifier_LootGold
+```
+NameFull: Gold loot
+NameAlias: LG
+
+Escaping device will reward actor with gold
+
+Parameters:
+    [0]     Int     (optional) Minimum value of coefficient A (absolute value)
+                    Default value: 0
+                    
+    [1]     Int     (optional) Maximum value of coefficient A (absolute value)
+                    Default value: Parameter [0]
+                        
+    [2]     Int     (optional) Minimum value of coefficient B (proportional to level)
+                    Default value: 0
+                        
+    [3]     Int     (optional) Maximum value of coefficient B (proportional to level)
+                    Default value: Parameter [2]
+    
+Example:
+    GoldVaue = A + B * <level>
+    where A and B are in ranges defined by parameters above
+    100             = Actor will get 100 gold
+    100,500         = Actor will get gold in range (100; 500)
+    100,500,10,50   = Actor with lvl 10 will get gold in range (100; 500) + 10 * (10; 50) or (200; 1000)
+    100,500,10      = Actor with lvl 5 will get gold in range (100; 500) + 5 * (10; 10) or (150; 550)
+```
 
 #### UD_Modifier_LootItem
+```
+
+```
 
 #### UD_Modifier_Midas
+```
+NameFull:   Midas
+NameAlias:  MDS
 
+This device generates a small amount of gold every hour
+
+Parameters:
+    [0]     Int     (optional) Minimum value of coefficient A (absolute value)
+                    Default value: 0
+                        
+    [1]     Int     (optional) Maximum value of coefficient A (absolute value)
+                    Default value: Parameter [0]
+                        
+    [2]     Int     (optional) Minimum value of coefficient B (proportional to level)
+                    Default value: 0
+                        
+    [3]     Int     (optional) Maximum value of coefficient B (proportional to level)
+                    Default value: Parameter [2]
+    
+Example:
+    GoldVaue = A + B * <level>
+    where A and B are in ranges defined by parameters above
+```
 #### UD_Modifier_OMA
+```
+
+```
 
 #### UD_Modifier_Regen
+```
+
+```
 
 #### UD_Modifier_Sentient
+```
 
-
-
+```
 ## Combo modifiers
 
 Combo modifiers (CMs) are a subclass of modifiers that consist of a trigger script (hereafter just Trigger) and an outcome script (hereafter just Outcome) that are selected from predefined lists and can be used in any combination. CM forwards incoming events to the Trigger, and when it responds (returns true), the Outcome procedure is executed.
