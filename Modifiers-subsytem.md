@@ -89,11 +89,61 @@ Parameters:
     [0]     String      Armor type: Light, Heavy.
         
     [1]     String      Armor material like in keyword ArmorMaterial*** (see FormList MaterialsArmor)
-                        Default value: Leather
         
     [2]     Int         Armor value
-                        Default value: 0
 ```
+#### UD_Modifier_BoundWeapon
+```
+NameFull:   Bound Weapon
+NameAlias:  BWE
+
+When actor unsheathes a weapon, the specified form is summoned instead
+
+Parameters:
+
+Form arguments:
+    Form1   Weapon/Spell/FormList   Bound Weapon or Spell to force equip (or FormList with possible spells/weapons)
+     
+    Form2   Spell                   (optional) Spell that summons bound weapon specified in Form1
+```
+
+#### UD_Modifier_CheapLocks
+```
+NameFull:   Cheap Locks
+NameAlias:  CLO
+
+Devices locks can get randomely jammed over time or when wearer is attacked
+
+Parameters:
+    [0]     Int     Chance to get jammed lock every hour
+
+    [1]     Int     Chance to get jammed lock when hit with a weapon
+```
+#### UD_Modifier_Demanding
+
+#### UD_Modifier_Destroy
+
+#### UD_Modifier_Evolve
+
+#### UD_Modifier_Heal
+
+#### UD_Modifier_HMA
+
+#### UD_Modifier_Loose
+
+#### UD_Modifier_LootGold
+
+#### UD_Modifier_LootItem
+
+#### UD_Modifier_Midas
+
+#### UD_Modifier_OMA
+
+#### UD_Modifier_Regen
+
+#### UD_Modifier_Sentient
+
+
 
 ## Combo modifiers
 
