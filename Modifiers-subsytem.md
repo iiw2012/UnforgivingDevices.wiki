@@ -150,11 +150,43 @@ Example:
 ```
 #### UD_Modifier_Destroy
 ```
+NameFull:   Destroy
+NameAlias:  DOR
 
+This device will be destroyed on removal
+
+Parameters:
+    None
 ```
 #### UD_Modifier_Evolve
 ```
+NameFull:   Evolve
+NameAlias:  EVL
 
+Device will evolve after certain condition is fullfiled
+
+Parameters:
+    [0]     Int     (optional) Type of monitored value
+                        0 - Hours
+                        1 - Orgasms
+                       -1 - Device have already evolved
+                    Default value: 0 (Hours)
+                    
+    [1]     Variant (optional) Amount of value required to evolve
+                        Hours -> Float
+                        Orgasms -> Int
+                    Default value: 6.0
+
+Form arguments:
+    Form1           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
+    Form2           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
+    Form3           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
+    Form4           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
+    In case more then one FormX is filled, random one will be choosen
+
+Example:
+    0,24.5  = Evolves after 1 day and half a hour
+    1,3     = Evolves after 3 actor orgasms
 ```
 
 #### UD_Modifier_Heal
