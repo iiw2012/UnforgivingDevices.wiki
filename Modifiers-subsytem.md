@@ -34,6 +34,7 @@ Form[]      Property UD_ModifiersDataForm1    auto
 Form[]      Property UD_ModifiersDataForm2    auto
 Form[]      Property UD_ModifiersDataForm3    auto
 Form[]      Property UD_ModifiersDataForm4    auto
+Form[]      Property UD_ModifiersDataForm5    auto
 ```
 
 #### Event processing
@@ -182,6 +183,7 @@ Form arguments:
     Form2           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
     Form3           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
     Form4           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
+    Form5           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
     In case more then one FormX is filled, random one will be choosen
 
 Example:
@@ -353,7 +355,9 @@ Like any other modifier CM uses the configuration stored in the device propertie
 - The arguments in DataStr are shared between the Trigger and the Outcome. Indexes 0..6 are used in the Trigger, and all subsequent indexes are used in the Outcome. It is potentially possible to pass information between the Trigger and the Outcome using these arguments, but this is not used anywhere right now.
 - DataForm1 - stores the trigger script.
 - DataForm2 - stores the outcome script.
-- DataForm3 and DataForm4 are passed to the Outcome.
+- DataForm3 - passed to the Trigger.
+- DataForm4 - passed to the Outcome.
+- DataForm5 - passed to the Outcome.
 
 As an example, consider the following configuration of property values on a device. 
 ```papyrus
@@ -361,8 +365,9 @@ UD_ModifiersRef[0]        = <UD_Modifier_Combo>
 UD_ModifiersDataStr[0]    = "DU,50.0,,,,,,1,3,0"
 UD_ModifiersDataForm1[0]  = <UD_ModTrigger_DeviceEvent>
 UD_ModifiersDataForm2[0]  = <UD_ModOutcome_AddItem>
-UD_ModifiersDataForm3[0]  = <Lockpick>
-UD_ModifiersDataForm4[0]  = None
+UD_ModifiersDataForm3[0]  = None
+UD_ModifiersDataForm4[0]  = <Lockpick>
+UD_ModifiersDataForm5[0]  = None
 ```
 The UD_ModTrigger_DeviceEvent trigger reacts to manipulation of its own device and the first 7 arguments from the DataStr (`DU,50.0.0,,,,,`) are passed to it. This causes the trigger to activate on the DeviceUnlock event with a 50% probability. The procedure from the outcome script will then be called with the remaining arguments from DataStr (`1,3,0`) and DataForm3, DataForm4. The given values for the Outcome will have the following effect: 1-3 lockpicks will be added to the player's inventory.
 
