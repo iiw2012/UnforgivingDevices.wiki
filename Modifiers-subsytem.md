@@ -373,6 +373,8 @@ The UD_ModTrigger_DeviceEvent trigger reacts to manipulation of its own device a
 
 ### Triggers
 
+The trigger accepts incoming event information from the modification manager and returns either true or false. It can also write some information into DataStr parameters to implement “memory-aware” algorithms. It essentially repeats the work of a regular modifier, but with limited capabilities and with one type of reaction: true/false.
+
 #### Implementation
 Base class for the Trigger is implemented in the file:
 ```papyrus
@@ -381,6 +383,8 @@ Scriptname UD_ModTrigger extends MiscObject
 It extends MiscObject so every Trigger should be placed on unique MiscObject in esp.
 
 ### Outcomes
+
+The Outcome of a combo modifier is essentially a simple procedure that performs one simple action according to the passed configuration.
 
 #### Implementation
 Base class for the Outcome is implemented in the file:
