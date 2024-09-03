@@ -10,12 +10,23 @@ Modifiers have certain properties and restrictions that they obey:
 
 ### Implementation
 
+The modifier subsystem consists of several parts:
+ - Modifier Manager - coordinates the whole system, collects and passes events to modifiers.
+ - Modifiers Storages - self-registering containers of created modifiers.
+ - Configuration - each device has properties for storing configurations of applied modifiers.
+ - Patcher - Patcher can also be used to distribute modifiers on devices, so it can be referred to this subsystem, although it is not a mandatory part of it.
+ - There are also separate quests, scripts and methods that are scattered throughout the framework and help to collect events for the manager.
+
+#### Modifier Manager
+```papyrus
+Scriptname UD_ModifierManager_Script extends Quest
+```
 #### Modifiers Storages
 
 ```papyrus
 ScriptName UD_ModifierStorage extends Quest
 ```
-
+To make Modifiers Storage all you need to do is create a quest, bind the ```UD_ModifierStorage``` script to it, and add modifiers aliases. See ```UD_ModifierSlots_Quest``` Quest for the reference.
 #### Base modifier script
 
 ```papyrus
@@ -352,24 +363,26 @@ Base class for the CM is implemented in the file:
 ScriptName UD_Modifier_Combo extends UD_Modifier
 ```
 Like any other modifier CM uses the configuration stored in the device properties, but with certain caveats:
-- The arguments in DataStr are shared between the Trigger and the Outcome. Indexes 0..6 are used in the Trigger, and all subsequent indexes are used in the Outcome. It is potentially possible to pass information between the Trigger and the Outcome using these arguments, but this is not used anywhere right now.
-- DataForm1 - stores the trigger script.
-- DataForm2 - stores the outcome script.
-- DataForm3 - passed to the Trigger.
-- DataForm4 - passed to the Outcome.
-- DataForm5 - passed to the Outcome.
+- The arguments in `DataStr` are shared between the Trigger and the Outcome. Indexes 0..6 are used in the Trigger, and all subsequent indexes are used in the Outcome. It is potentially possible to pass information between the Trigger and the Outcome using these arguments, but this is not used anywhere right now.
+- `DataForm1` - stores the trigger script.
+- `DataForm2` - stores the outcome script.
+- `DataForm3` - passed to the Trigger.
+- `DataForm4` - passed to the Outcome.
+- `DataForm5` - passed to the Outcome.
 
 As an example, consider the following configuration of property values on a device. 
 ```papyrus
-UD_ModifiersRef[0]        = <UD_Modifier_Combo>
-UD_ModifiersDataStr[0]    = "DU,50.0,,,,,,1,3,0"
-UD_ModifiersDataForm1[0]  = <UD_ModTrigger_DeviceEvent>
-UD_ModifiersDataForm2[0]  = <UD_ModOutcome_AddItem>
-UD_ModifiersDataForm3[0]  = None
-UD_ModifiersDataForm4[0]  = <Lockpick>
-UD_ModifiersDataForm5[0]  = None
+UD_ModifiersRef[0]        = <UD_Modifier_Combo>             ; alias with generic combo modifier script on it 
+UD_ModifiersDataStr[0]    = "DU,50.0,,,,,,1,3,0"            ; 0..6 arguments for the Trigger, all of the following arguments for the Outcome
+UD_ModifiersDataForm1[0]  = <UD_ModTrigger_DeviceEvent>     ; MiscForm with attached trigger script
+UD_ModifiersDataForm2[0]  = <UD_ModOutcome_AddItem>         ; MiscForm with attached outcome script
+UD_ModifiersDataForm3[0]  = None                            ; is passed to the Trigger
+UD_ModifiersDataForm4[0]  = <Lockpick>                      ; is passed to the Outcome
+UD_ModifiersDataForm5[0]  = None                            ; is passed to the Outcome
 ```
-The UD_ModTrigger_DeviceEvent trigger reacts to manipulation of its own device and the first 7 arguments from the DataStr (`DU,50.0.0,,,,,`) are passed to it. This causes the trigger to activate on the DeviceUnlock event with a 50% probability. The procedure from the outcome script will then be called with the remaining arguments from DataStr (`1,3,0`) and DataForm3, DataForm4. The given values for the Outcome will have the following effect: 1-3 lockpicks will be added to the player's inventory.
+The `UD_ModTrigger_DeviceEvent` trigger reacts to manipulation of its own device and the first 7 arguments from the `DataStr` (`DU,50.0,,,,,`) along with `DataForm3` are passed to it. This causes the trigger to activate on the `DeviceUnlock` event with a 50% probability. The procedure from the outcome script will then be called with the remaining arguments from DataStr (`1,3,0`) and `DataForm4`, `DataForm5`. The given values for the Outcome will have the following effect: 1-3 lockpicks will be added to the player's inventory.
+
+The example above showed one way in which CM can be used. When a template combo-modifier is added to the device, and then filled with the desired trigger, outcome and configuration for them. There are several such templates made for this use case, which lie in the `UD_ModifierSlotsCMB_Quest` storage. `CMN1 .. CMN5` for the modifiers with the negative effects and `CMP1 .. CMP5` for the modifiers with the positive effects.
 
 ### Triggers
 
@@ -392,6 +405,10 @@ Base class for the Outcome is implemented in the file:
 Scriptname UD_ModOutcome extends MiscObject
 ```
 It extends MiscObject so every Outcome should be placed on unique MiscObject in esp.
+
+### Generic Combo Modifiers
+
+
 
 ### Presets for combo modifiers
 
