@@ -50,7 +50,7 @@ Form[]      Property UD_ModifiersDataForm5    auto
 
 #### Event processing
 
-Modifier
+Almost all events go through a manager that calls the appropriate modifier methods on all devices of registered actors. 
 
 #### Modifier processor list
 ```papyrus
