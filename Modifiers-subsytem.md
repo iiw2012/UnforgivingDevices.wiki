@@ -204,9 +204,14 @@ Example:
 
 #### UD_Modifier_Heal
 ```
+NameFull:   Mass regeneration
+NameAlias:  MRG
 
+This device restores the durability of all equipment over time
+
+Parameters:
+    [0]     Float   Regeneration ability per game day
 ```
-
 #### UD_Modifier_HMA
 ```
 NameFull:   Hour Manifest
