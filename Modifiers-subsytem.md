@@ -115,6 +115,14 @@ The example above showed one way in which CM can be used. When a template combo-
 This approach allows you to quickly create modifiers of any degree of insanity, but it also has its limitations:
  - It is impossible to predict and prevent conflicts between modifiers.
  - You have to settle for a generic name and description.
+ - They can't be used with the Patcher (at least not in any reasonable way).
+
+#### Usage
+1. Add one of the generic combo modifiers to the device (`CMN1..5` or `CMP1..5` from quest `UD_ModifierSlotsCMB_Quest`)
+2. Complete the configuration similar to the example above, namely:
+    1. DataFrom1 - Trigger.
+    2. DataForm2 - Outcome.
+    3. Other properties fill according to the description of the trigger and outcome.
 
 ### Triggers
 
@@ -140,7 +148,22 @@ Scriptname UD_ModOutcome extends MiscObject
 It extends MiscObject so every Outcome should be placed on unique MiscObject in esp.
 
 ### Presets for combo modifiers
-Another way to use CM is to create presets. These are separate aliases in which the trigger and the outcome are pre-defined.
+
+Another way to use CM is to create presets. These are separate aliases in which the trigger and the outcome are pre-defined. On the one hand, these presets still do not require the creation of separate scripts, but already allow you to use yourself as a regular modifier: set separate names and descriptions, add through the patcher.
+
+#### Implementation
+```papyrus
+ScriptName UD_Modifier_ComboPreset extends UD_Modifier_Combo
+
+UD_ModTrigger Property ModTrigger Auto
+UD_ModOutcome Property ModOutcome Auto
+<...>
+```
+#### Usage
+1. Add new quest alias on Modifier Storage Quest.
+2. Attach `UD_Modifier_ComboPreset` quest to the created alias.
+3. Fill properties `ModTrigger` and `ModOutcome` with appropriate values.
+4. Use the created modifier in devices with configuration according to the trigger and outcome descriptions.
 
 ## Patcher and modifiers
 
