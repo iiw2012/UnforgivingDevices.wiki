@@ -666,7 +666,7 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                     Default value: [+2]
 
 Form arguments:
-    akForm3         If not None then it is used as currency to add
+    Form4           If not None then it is used as currency to add
     
 Example:
     GoldVaue = A + B * <level>
@@ -689,8 +689,8 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                     Default value: 0 (False)
 
 Form arguments:
-    Form5 - Single item to add or FormList with items.
-    Form6 - Single item to add or FormList with items.
+    Form4           Single item to add or FormList with items.
+    Form5           Single item to add or FormList with items.
 ```
 #### UD_ModOutcome_CastSpell
 ```
@@ -723,8 +723,8 @@ Parameters in DataStr (indices relative to DataStrOffset property):
     [+2]    String  (optional) Selection method for the devices in list akForm4
 
 Form arguments:
-    Form4 - Single device to manifest or FormList with devices.
-    Form5 - Single device to manifest or FormList with devices.
+    Form4           Single device to manifest or FormList with devices.
+    Form5           Single device to manifest or FormList with devices.
 
 Example:
     1,FIRST     One device will be summoned. The first suitable device from the list in Form4 will be selected, 
@@ -757,8 +757,8 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                     Default value: -1 (Ignore)
 
 Form arguments:
-    Form4 - Quest to start or FormLists with quests
-    Form5 - Quest to start or FormLists with quests
+    Form4           Quest to start or FormList with quests
+    Form5           Quest to start or FormList with quests
 ```
 #### UD_ModOutcome_RemoveDevice
 ```
@@ -779,8 +779,8 @@ Parameters in DataStr (indices relative to DataStrOffset property):
     [+2]    String  (optional) Selection method for the keywords in list akForm4
 
 Form arguments:
-    Form4 - Single device keyword to remove or FormList with keywords.
-    Form5 - Single device keyword to remove or FormList with keywords.
+    Form4                      Single device keyword to remove or FormList with keywords.
+    Form5                      Single device keyword to remove or FormList with keywords.
 ```
 #### UD_ModOutcome_RestoreDurability
 ```
@@ -818,7 +818,7 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                     Default value: 0 (False)
 
 Form arguments:
-    Form4 - Scene to play or FormLists with scenes
-    Form5 - Scene to play or FormLists with scenes
+    Form4           Scene to play or FormList with scenes
+    Form5           Scene to play or FormList with scenes
 ```
 ## Combo Modifiers Presets
