@@ -134,7 +134,7 @@ Base class for the Trigger is implemented in the file:
 ```papyrus
 Scriptname UD_ModTrigger extends MiscObject
 ```
-It extends MiscObject so every Trigger should be placed on unique MiscObject in esp.
+Every Trigger should be placed on unique MiscObject in esp.
 
 #### List of Triggers
 
@@ -142,14 +142,14 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#triggers
 
 ### Outcomes
 
-The Outcome of a combo modifier is essentially a simple procedure that performs one simple action according to the passed configuration.
+The Outcome of a combo modifier is essentially a simple procedure that performs one action according to the passed configuration.
 
 #### Implementation
 Base class for the Outcome is implemented in the file:
 ```papyrus
 Scriptname UD_ModOutcome extends MiscObject
 ```
-It extends MiscObject so every Outcome should be placed on unique MiscObject in esp.
+Every Outcome should be placed on unique MiscObject in esp.
 
 #### List of Outcomes
 
@@ -157,7 +157,7 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#outcomes
 
 ### Presets for combo modifiers
 
-Another way to use CM is to create presets. These are separate aliases in which the trigger and the outcome are pre-defined. On the one hand, these presets still do not require the creation of separate scripts, but already allow you to use yourself as a regular modifier: set separate names and descriptions, add through the patcher.
+Another way to use CM is to create presets: separate aliases with pre-defined Trigger and Outcome. These presets do not require custom scripts, but allow you to use it as a regular modifier: set names and descriptions and assign with the Patcher.
 
 #### Implementation
 ```papyrus
