@@ -179,7 +179,7 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#combo-modi
 
 ## Patcher and modifiers
 
-### Global Patcher Settings
+### MCM Configuration
 ```papyrus
 ;/  Variable: UD_ModsMinCap
     If the number of modifiers is less than the specified value, the patcher will try to add more
@@ -211,18 +211,58 @@ Float       Property UD_ModGlobalSeverityShift      = 0.0   Auto Hidden
 /;
 Float       Property UD_ModGlobalSeverityDispMult   = 1.0   Auto Hidden
 ```
-These properties can be adjusted on MCM page "Custom Modifiers".
 
-### Presets for the Patcher
-```papyrus
-Scriptname UD_Patcher_ModPreset extends ReferenceAlias Hidden
-```
-#### Override behaviour
+### Patcher Algorithm
+
+To assing modifiers to the device, the following operations are performed:
+1. Quickly check all modifiers for compatibility. In the basic implementation, the check is rather superficial to speed up the execution. In this step, an upper bound for the number of compatible modifiers is calculated and an array of them is formed. See script `UD_Modifier` and function `PatchModifierFastCheck` for reference.
+2. The array of compatible modifiers is passed to a more detailed analysis. This loop performs a full compatibility check, calculates the probability of addition, and adds the modifier itself. See script `UD_Modifier` and function `PatchModifierCheckAndAdd` for reference. In the basic implementation of this function, the probabilities are adjusted to meet the softcap of the number of modifiers (see `UD_ModsSoftCap`). Provided that this is allowed by the modicator settings (see `UD_Patcher_ModPreset::IsNormalizedProbability`).
+3. If there are not enough modifiers on the device (less than `UD_ModsMinCap`) then step 2 is performed again.
+
+### Methods to Override
+
 ```papyrus
 Bool Function PatchModifierFastCheckOverride(UD_CustomDevice_RenderScript akDevice)
 Float Function PatchModifierCheckAndAddOverride(UD_CustomDevice_RenderScript akDevice)
 ```
 
+### Presets for the Patcher
+```papyrus
+Scriptname UD_Patcher_ModPreset extends ReferenceAlias Hidden
+```
+
+#### MCM Configuration
+```papyrus
+;/  Variable: ApplicableToNPC
+    Indicates that this modifier can be applied to devices on NPCs
+/;
+Bool        Property ApplicableToNPC            = True  Auto
+
+;/  Variable: ApplicableToPlayer
+    Indicates that this modifier can be applied to devices on the Player
+/;
+Bool        Property ApplicableToPlayer         = True  Auto
+
+;/  Variable: BaseProbability
+    Base probability of applying this modifier
+/;
+Float       Property BaseProbability            = 100.0 Auto
+
+;/  Variable: IsNormalizedProbability
+    Indicates that the probability is normalized to the allowed number of modifiers (softcap)
+/;
+Bool        Property IsNormalizedProbability    = True  Auto
+
+;/  Variable: BaseSeverity
+    Average modifier severity (mathematical expectation of the random variable on which the configuration is generated)
+/;
+Float       Property BaseSeverity               = 0.0   Auto
+
+;/  Variable: SeverityDispersion
+    Severity dispersion
+/;
+Float       Property SeverityDispersion         = 0.20  Auto
+```
 
 ### How to avoid modifiers conflicts
 
