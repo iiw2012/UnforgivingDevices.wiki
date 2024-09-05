@@ -266,6 +266,10 @@ Float       Property BaseSeverity               = 0.0   Auto
 Float       Property SeverityDispersion         = 0.20  Auto
 ```
 
+#### Normally Distributed Values
+![image](https://github.com/user-attachments/assets/38c42acb-2c64-4626-a994-7fa2ba7689ea)
+
+
 ### How to avoid modifiers conflicts
 
 TODO: Use a tagging system instead of checking by name.
