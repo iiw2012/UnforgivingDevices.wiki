@@ -50,7 +50,7 @@ Form[]      Property UD_ModifiersDataForm5    auto
 
 #### Event processing
 
-Almost all events go through a manager that calls the appropriate modifier methods on all devices of registered actors. 
+Almost all events go through a manager that calls the appropriate modifier methods on each device of registered actors. 
 
 #### Modifier processor list
 ```papyrus
@@ -181,26 +181,37 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#combo-modi
 
 ### Global Patcher Settings
 ```papyrus
-Int         Property UD_ModsMinCap          =    2    Auto Hidden   ; If the number of modifiers is lower than the specified value, we try to add more modifiers
-Int         Property UD_ModsSoftCap         =    4    Auto Hidden   ; soft cap for the number of modifiers added by the patcher (the number of mods may exceed this value, as the probability of adding a mod is determined by the mod itself)
-Int         Property UD_ModsHardCap         =    99   Auto Hidden   ; hard cap for the number of modifiers added by the patcher (when this value is reached, the patcher stops adding mods)
+;/  Variable: UD_ModsMinCap
+    If the number of modifiers is less than the specified value, the patcher will try to add more
+/;
+Int         Property UD_ModsMinCap          =    2    Auto Hidden
 
+;/  Variable: UD_ModsSoftCap
+    Soft cap for the number of modifiers added by the patcher (the actual number of mods may slightly exceed this value)
+/;
+Int         Property UD_ModsSoftCap         =    4    Auto Hidden
+
+;/  Variable: UD_ModsHardCap
+    Hard cap for the number of modifiers added by the patcher (when this value is reached, the patcher stops adding mods)
+/;
+Int         Property UD_ModsHardCap         =    99   Auto Hidden
+
+;/  Variable: UD_ModGlobalProbabilityMult
+    Multplier that affects probability to add each modifier 
+/;
 Float       Property UD_ModGlobalProbabilityMult    = 1.0   Auto Hidden
+
+;/  Variable: UD_ModGlobalSeverityShift
+    Addition to the severity of each modifier (mathematical expectation of a random variable)
+/; 
 Float       Property UD_ModGlobalSeverityShift      = 0.0   Auto Hidden
-Float       Property UD_ModGlobalSeverityEasing     = 1.0   Auto Hidden
+
+;/  Variable: UD_ModGlobalSeverityDispMult
+    The value by which the severity dispersion of each modifier is multiplied
+/;
+Float       Property UD_ModGlobalSeverityDispMult   = 1.0   Auto Hidden
 ```
-
-### Possible conflicts resolution
-
-TODO: Use a tagging system instead of checking by name.
-
-A list of space-separated tags that reflect the nature of the modifier. Used to resolve possible conflicts during automatic generation.
-Each tag is a short abbreviation. Some tags may be accompanied by a "+" or "-" sign, which reflect the positive or negative effect of the modifier.
-
-For example: 
-- **GOLD+** - the modifier gives the actor gold. Adding modifiers with GOLD+ and GOLD- tags may cause a conflict.
-- **EVL** - the modifier causes the device to evolve. Modifiers with some other handlers on device removal event may conflict with this tag.
-- **UNQ** - the modifier has a unique (quest) effect. Adding other modifiers with this tag can lead to unpredictable results.
+These properties can be adjusted on MCM page "Custom Modifiers".
 
 ### Presets for the Patcher
 ```papyrus
@@ -211,3 +222,18 @@ Scriptname UD_Patcher_ModPreset extends ReferenceAlias Hidden
 Bool Function PatchModifierFastCheckOverride(UD_CustomDevice_RenderScript akDevice)
 Float Function PatchModifierCheckAndAddOverride(UD_CustomDevice_RenderScript akDevice)
 ```
+
+
+### How to avoid modifiers conflicts
+
+TODO: Use a tagging system instead of checking by name.
+
+TODO: Check some tags on every equipped device.
+
+A list of space-separated tags that reflect the nature of the modifier. Used to resolve possible conflicts during automatic generation.
+Each tag is a short abbreviation. Some tags may be accompanied by a "+" or "-" sign, which reflect the positive or negative effect of the modifier.
+
+For example: 
+- `GOLD+` - the modifier gives gold to the Player. Adding modifiers with `GOLD+` and `GOLD-` tags may cause a conflict.
+- `EVL` - the modifier causes the device to evolve. Modifiers that rely on device removal events may not work properly.
+- `UNQ` - the modifier has a unique (quest) effect. Adding other modifiers with this tag can lead to unpredictable results.
