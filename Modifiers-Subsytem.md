@@ -14,7 +14,7 @@ The modifier subsystem consists of several parts:
  - Modifier Manager - coordinates the whole system, collects and passes events to modifiers.
  - Modifiers Storages - self-registering containers of created modifiers.
  - Modifiers themselves - scripts on quest aliases that define the logic of modifier operation.
- - Modifiers Patcher Presets - parallel scripts on aliases that define the settings by which configs (DataStr and DataForms) are created when a modifier is added by a patcher to a device.
+ - Modifiers Patcher Presets - parallel scripts on aliases that define the settings by which configs (DataStr and DataForms) are created when a modifier is added by the Patcher to a device.
  - Configuration - each device has properties for storing configurations of applied modifiers.
  - Patcher - Patcher can also be used to distribute modifiers on devices, so it can be referred to this subsystem, although it is not a mandatory part of it.
  - There are also separate quests, scripts and methods that are scattered throughout the framework and help to collect events for the manager.
@@ -267,8 +267,10 @@ Float       Property SeverityDispersion         = 0.20  Auto
 ```
 
 #### Normally Distributed Values
+
 ![image](https://github.com/user-attachments/assets/38c42acb-2c64-4626-a994-7fa2ba7689ea)
 
+The graph above shows the probability densities for random distributions with different `Severity` and `Dispersion` parameters. In our context the easiest configuration is on the left and the hardest - on the right.
 
 ### How to avoid modifiers conflicts
 
