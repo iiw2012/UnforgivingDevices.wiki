@@ -229,9 +229,10 @@ Float Function PatchModifierCheckAndAddOverride(UD_CustomDevice_RenderScript akD
 ```
 
 ### Presets for the Patcher
-```papyrus
-Scriptname UD_Patcher_ModPreset extends ReferenceAlias Hidden
-```
+
+In the basic implementation, when Patcher adds a modifier to a device, the most suitable preset is searched and a configuration is generated according to it. The preset is implemented as a script, which is bound to the same quest alias as the modifier script. In total, up to three presets can be bound to an alias. Each preset is a separate trivial script inherited from the base script `UD_Patcher_ModPreset`, which allows you to quickly find and distinguish them from each other in the modifier functions.
+
+There are no settings left in the Modifier itself for the Patcher. Therefore, if there are no Preset scripts added to the Modifier alias, it will not be processed by the Patcher.
 
 #### MCM Configuration
 ```papyrus
