@@ -822,3 +822,14 @@ Form arguments:
     Form5           Scene to play or FormList with scenes
 ```
 ## Combo Modifiers Presets
+
+#### Modifier_WUS
+```
+NameFull:   Wake up surprise
+NameAlias:  WUS
+
+Your devices may be activated after sleep
+
+Trigger:    UD_ModTrigger_Sleep                 It triggers with a given chance after player sleeps
+Outcome:    UD_ModOutcome_ActivateDevice        Activates devices
+```
