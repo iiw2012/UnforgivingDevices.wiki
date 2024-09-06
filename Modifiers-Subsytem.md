@@ -234,6 +234,22 @@ In the basic implementation, when Patcher adds a modifier to a device, the most 
 
 There are no settings left in the Modifier itself for the Patcher. Therefore, if there are no Preset scripts added to the Modifier alias, it will not be processed by the Patcher.
 
+#### Checking and selecting the most suitable preset
+
+See `UD_Patcher_ModPreset` and function `Int Function CheckDevice(UD_CustomDevice_RenderScript akDevice)` for the reference.
+
+Several filters are used to discard incompatible presets and select the best of the remaining:
+1. Checking for the forbidden types of devices defined by keywords.
+2. Checking for the conflicted tags from modifiers already assigned to the patched device.
+3. Checking for the favorable types of devices defined by keywords. If any of the favored device types are specified, the preset becomes exclusive for that device type. And this preset becomes more favored than other presets if there are any.
+
+All settings are stored in public properties that could be configured in plugin.
+```papyrus
+Keyword[]   Property PreferredDevices                   Auto
+Keyword[]   Property ForbiddenDevices                   Auto
+String[]    Property ConflictedModTags                  Auto
+```
+
 #### MCM Configuration
 ```papyrus
 ;/  Variable: ApplicableToNPC
