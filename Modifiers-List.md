@@ -833,3 +833,14 @@ Your devices may be activated after sleep
 Trigger:    UD_ModTrigger_Sleep                 It triggers with a given chance after player sleeps
 Outcome:    UD_ModOutcome_ActivateDevice        Activates devices
 ```
+
+#### Modifier_AG
+```
+NameFull:   Rewards with Gold
+NameAlias:  AG
+
+You'll get the gold when the device is removed
+
+Trigger:    UD_ModTrigger_DeviceEvent           It triggers on device event
+Outcome:    UD_ModOutcome_AddGold               Summons gold (or any other currency)
+```
