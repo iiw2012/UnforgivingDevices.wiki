@@ -218,7 +218,7 @@ Float       Property UD_ModGlobalSeverityDispMult   = 1.0   Auto Hidden
 
 To assing modifiers to the device, the following operations are performed:
 1. Quickly check all modifiers for compatibility. In the basic implementation, the check is rather superficial to speed up the execution. In this step, an upper bound for the number of compatible modifiers is calculated and an array of them is formed. See script `UD_Modifier` and function `PatchModifierFastCheck` for reference.
-2. The array of compatible modifiers is passed to a more detailed analysis. This loop performs a full compatibility check, calculates the probability of addition, and adds the modifier itself. See script `UD_Modifier` and function `PatchModifierCheckAndAdd` for reference. In the basic implementation of this function, the probabilities are adjusted to meet the softcap of the number of modifiers (see `UD_ModsSoftCap`). Provided that this is allowed by the modicator settings (see `UD_Patcher_ModPreset::IsNormalizedProbability`).
+2. The array of compatible modifiers is passed to a more detailed analysis. This loop performs a full compatibility check, calculates the probability of addition, and adds the modifier itself. See script `UD_Modifier` and function `PatchModifierCheckAndAdd` for reference. In the basic implementation of this function, the probabilities are adjusted to meet the softcap of the number of modifiers (see `UD_ModsSoftCap`). Provided that this is allowed by the modifier settings (see `UD_Patcher_ModPreset::IsNormalizedProbability`).
 3. If there are not enough modifiers on the device (less than `UD_ModsMinCap`) then step 2 is performed again.
 
 ### Methods to Override
@@ -251,6 +251,9 @@ String[]    Property ConflictedModTags                  Auto
 ```
 
 #### MCM Configuration
+
+The user has access to the preset settings on the MCM page. He can change the applicability, probability and parameters with which the modifier configuration is generated.
+
 ```papyrus
 ;/  Variable: ApplicableToNPC
     Indicates that this modifier can be applied to devices on NPCs
@@ -284,6 +287,10 @@ Float       Property SeverityDispersion         = 0.20  Auto
 ```
 
 #### Normally Distributed Values
+
+Each preset has two extreme configurations (`DataStr_Easy` and `DataStr_Hard`) that apply, respectively, the easiest and hardest conditions for the actor.
+
+When a modifier is added to a device, its configuration is generated randomly. For each parameter in `DataStr` values are generated in the range given by the extreme configurations above using normally distributed numbers.
 
 ![image](https://github.com/user-attachments/assets/38c42acb-2c64-4626-a994-7fa2ba7689ea)
 
