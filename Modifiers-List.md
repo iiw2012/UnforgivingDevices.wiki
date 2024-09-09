@@ -5,6 +5,7 @@
 ```
 NameFull:   Armor
 NameAlias:  ARM
+Tags:       
 
 When equipping a device, adds keywords of the specified armor type and material to the base form and sets the armor rating.
 
@@ -15,10 +16,13 @@ Parameters:
         
     [2]     Int         Armor value
 ```
+
 #### UD_Modifier_BoundWeapon
+
 ```
 NameFull:   Bound Weapon
 NameAlias:  BWE
+Tags:       
 
 When actor unsheathes a weapon, the specified form is summoned instead
 
@@ -31,9 +35,11 @@ Form arguments:
 ```
 
 #### UD_Modifier_CheapLocks
+
 ```
 NameFull:   Cheap Locks
 NameAlias:  CLO
+Tags:       
 
 Devices locks can get randomely jammed over time or when wearer is attacked
 
@@ -47,10 +53,14 @@ Parameters:
     [2]     Float   (optional) Chance that the lock will jam, proportional to the damage taken
                     Default value: 0.0 % per damage point
 ```
+
 #### UD_Modifier_Demanding
+
+
 ```
 NameFull:   Demanding
 NameAlias:  DEM
+Tags:       
 
 Wearer have to pay for every escape attempt
 
@@ -71,20 +81,26 @@ Example:
     GoldVaue = A + B * <level>
     where A and B are in ranges defined by parameters above
 ```
+
 #### UD_Modifier_Destroy
+
 ```
 NameFull:   Destroy
 NameAlias:  DOR
+Tags:       
 
 This device will be destroyed on removal
 
 Parameters:
     None
 ```
+
 #### UD_Modifier_Evolve
+
 ```
 NameFull:   Evolve
 NameAlias:  EVL
+Tags:       
 
 Device will evolve after certain condition is fullfiled
 
@@ -114,9 +130,11 @@ Example:
 ```
 
 #### UD_Modifier_Heal
+
 ```
 NameFull:   Mass regeneration
 NameAlias:  MRG
+Tags:       
 
 This device restores the durability of all equipment over time
 
@@ -127,6 +145,7 @@ Parameters:
 ```
 NameFull:   Hour Manifest
 NameAlias:  HMA
+Tags:       
 
 There is chance that wearer will be every hour locked in new manifested device
 
@@ -138,9 +157,11 @@ Parameters:
 ```
 
 #### UD_Modifier_Loose
+
 ```
 NameFull:   Loose
 NameAlias:  LOS
+Tags:       
 
 Device is loose, allowing to wearer to struggle from it even when they have tied hands
 
@@ -151,9 +172,11 @@ Parameters:
 ```
 
 #### UD_Modifier_LootGold
+
 ```
 NameFull: Gold loot
 NameAlias: LG
+Tags:       
 
 Escaping device will reward actor with gold
 
@@ -180,9 +203,11 @@ Example:
 ```
 
 #### UD_Modifier_LootItem
+
 ```
 NameFull:   Loot Item
 NameAlias:  LI
+Tags:       
 
 Upon release from the device, the actor will receive items as a reward
 
@@ -211,9 +236,11 @@ Example:
 ```
 
 #### UD_Modifier_Midas
+
 ```
 NameFull:   Midas
 NameAlias:  MDS
+Tags:       
 
 This device generates a small amount of gold every hour
 
@@ -234,10 +261,13 @@ Example:
     GoldVaue = A + B * <level>
     where A and B are in ranges defined by parameters above
 ```
+
 #### UD_Modifier_OMA
+
 ```
 NameFull:   Orgasm Manifest
 NameAlias:  OMA
+Tags:       
 
 Everytime wearer orgasms, there is chance that device will manifest
 
@@ -249,9 +279,11 @@ Parameters:
 ```
 
 #### UD_Modifier_Regen
+
 ```
 NameFull:   Regeneration
 NameAlias:  REG
+Tags:       
 
 Device will slowly repair itself
 
@@ -260,9 +292,11 @@ Parameters:
 ```
 
 #### UD_Modifier_Sentient
+
 ```
 NameFull:   Sentient
 NameAlias:  SNT
+Tags:       
 
 Device is sentient, and can activate other devices when in danger
 
@@ -285,7 +319,9 @@ Parameters:
 ## Combo Modifiers
 
 ### Triggers
+
 #### UD_ModTrigger_CombatEvent
+
 ```
 NameFull: On Combat Event
 
@@ -308,7 +344,9 @@ Parameters (DataStr):
     [1]     Float   Base probability to trigger on event (in %)
                     Default value: 100.0%
 ```
+
 #### UD_ModTrigger_Condition
+
 ```    
 NameFull: On Condition Loss
 
@@ -339,7 +377,9 @@ Example:
                     normal  -> 2*10 = 20% probability
                     bad     -> 3*10 = 30% probability
 ```
+
 #### UD_ModTrigger_DeviceEvent
+
 ```
 NameFull: On Device Event
 
@@ -354,7 +394,9 @@ Parameters (DataStr):
     [1]     Float   Base probability to trigger on event (in %)
                     Default value: 100.0%
 ```
+
 #### UD_ModTrigger_Kill
+
 ```
 NameFull: On Kill
 
@@ -375,7 +417,9 @@ Parameters (DataStr):
                         
     [4]     Float   (script) Number of consecutive kills so far
 ```
+
 #### UD_ModTrigger_Orgasm
+
 ```
 NameFull: On Orgasm
     
@@ -396,7 +440,9 @@ Parameters (DataStr):
                         
     [4]     Float   (script) Number of consecutive orgasms so far
 ```
+
 #### UD_ModTrigger_PsMage
+
 ```
 NameFull: On Combat Event
 
@@ -412,7 +458,9 @@ Parameters:
     [2]     Float       (optional) ???
                         Default value: 0.0%
 ```
+
 #### UD_ModTrigger_PsThief
+
 ```
 NameFull: On Combat Event
 
@@ -428,7 +476,9 @@ Parameters:
     [2]     Float       (optional) Probability to trigger on lockpicking
                         Default value: 0.0%
 ```
+
 #### UD_ModTrigger_PsWarrior
+
 ```   
 NameFull: On Combat Event
 
@@ -444,7 +494,9 @@ Parameters:
     [2]     Float       (optional) Probability to trigger on melee hit taken
                         Default value: 0.0%
 ```
+
 #### UD_ModTrigger_Sleep
+
 ```
 NameFull: On Sleep
 
@@ -466,7 +518,9 @@ Parameters in DataStr:
     [4]     Int     (optional) Repeat
                     Default value: 0 (False)
 ```
+
 #### UD_ModTrigger_SpellCast
+
 ```
 NameFull: On Spell Cast
 
@@ -487,7 +541,9 @@ Parameters in DataStr:
                         
     [4]     Float   (script) Total mana spent so far
 ```
+
 #### UD_ModTrigger_SpellHit
+
 ```
 NameFull: On Spell Hit
 
@@ -508,7 +564,9 @@ Parameters in DataStr:
                         
     [4]     Float   (script) Total damage recieved so far
 ```
+
 #### UD_ModTrigger_StatEvent
+
 ```
 NameFull: On Statistics Change
 
@@ -574,6 +632,7 @@ Bunnies Slaughtered                     NOPE
 </details>
 
 #### UD_ModTrigger_TimeHour
+
 ```
 NameFull: Hourly Trigger
 
@@ -619,6 +678,7 @@ Parameters in DataStr:
 ### Outcomes
 
 #### UD_ModOutcome_ActivateDevice
+
 ```
 NameFull: Activate
 
@@ -646,7 +706,9 @@ Example:
     5,F,R       Five devices will be activated. First the matching devices will be selected from the list in Form4, and 
                 then the remaining number will be selected randomly from the list in Form5.
 ```
+
 #### UD_ModOutcome_AddGold
+
 ```
 NameFull: Add Gold
 
@@ -672,7 +734,9 @@ Example:
     GoldVaue = A + B * <level>
     where A and B are in ranges defined by parameters above
 ```
+
 #### UD_ModOutcome_AddItem
+
 ```
 NameFull: Add Item
 
@@ -692,7 +756,9 @@ Form arguments:
     Form4           Single item to add or FormList with items.
     Form5           Single item to add or FormList with items.
 ```
+
 #### UD_ModOutcome_CastSpell
+
 ```
 NameFull: Cast Spell
 
@@ -705,7 +771,9 @@ Form arguments:
     Form3 - Spell to cast or FormLists with spells
     Form4 - Spell to cast or FormLists with spells
 ```
+
 #### UD_ModOutcome_EquipDevice
+
 ```
 NameFull: Equip Device
 
@@ -732,7 +800,9 @@ Example:
     5,F,R       Five devices ill be summoned. First the matching devices will be selected from the list in Form4, and 
                 then the remaining number will be selected randomly from the list in Form5.
 ```
+
 #### UD_ModOutcome_Evolution
+
 ```
 NameFull: Evolution
 
@@ -746,7 +816,9 @@ Form arguments:
     Form5 - Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
 In case more then one FormX is filled, random one will be choosen
 ```
+
 #### UD_ModOutcome_Quest
+
 ```
 Starts quest and/or sets stage
 
@@ -760,7 +832,9 @@ Form arguments:
     Form4           Quest to start or FormList with quests
     Form5           Quest to start or FormList with quests
 ```
+
 #### UD_ModOutcome_RemoveDevice
+
 ```
 NameFull: Remove Device
 
@@ -782,7 +856,9 @@ Form arguments:
     Form4                      Single device keyword to remove or FormList with keywords.
     Form5                      Single device keyword to remove or FormList with keywords.
 ```
+
 #### UD_ModOutcome_RestoreDurability
+
 ```
 NameFull: Restore Durability
 
@@ -807,7 +883,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
 Form arguments:
     Form4           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
 ```
+
 #### UD_ModOutcome_Scene
+
 ```
 NameFull: Scene
 
@@ -821,12 +899,15 @@ Form arguments:
     Form4           Scene to play or FormList with scenes
     Form5           Scene to play or FormList with scenes
 ```
+
 ## Combo Modifiers Presets
 
 #### Modifier_WUS
+
 ```
 NameFull:   Wake up surprise
 NameAlias:  WUS
+Tags:       
 
 Your devices may be activated after sleep
 
@@ -835,12 +916,27 @@ Outcome:    UD_ModOutcome_ActivateDevice        Activates devices
 ```
 
 #### Modifier_AG
+
 ```
 NameFull:   Rewards with Gold
 NameAlias:  AG
+Tags:       GOLD+
 
-You'll get the gold when the device is removed
+Wearer will get some gold when the device is removed
 
 Trigger:    UD_ModTrigger_DeviceEvent           It triggers on device event
 Outcome:    UD_ModOutcome_AddGold               Summons gold (or any other currency)
+```
+
+#### Modifier_AIT
+
+```
+NameFull:   Rewards with an item
+NameAlias:  AIT
+Tags:       LOOT+
+
+Wearer will get an item when the device is removed
+
+Trigger:    UD_ModTrigger_DeviceEvent           It triggers on device event
+Outcome:    UD_ModOutcome_AddItem               Adds an item to the inventory
 ```
