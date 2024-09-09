@@ -940,3 +940,35 @@ Wearer will get an item when the device is removed
 Trigger:    UD_ModTrigger_DeviceEvent           It triggers on device event
 Outcome:    UD_ModOutcome_AddItem               Adds an item to the inventory
 ```
+
+#### Modifier_PAC
+
+```
+NameFull:   No killing
+NameAlias:  PAC
+Tags:       
+
+Can summon a heavy bondage after the kill
+
+Trigger:    UD_ModTrigger_Kill                  Triggers on kill
+Outcome:    UD_ModOutcome_EquipDevice           Summons more devices
+```
+
+#### Modifier_ABU
+
+```
+NameFull:   Anti-burglary
+NameAlias:  ABU
+Tags:       
+
+Punishes attempted lock picking
+
+Trigger:    UD_ModTrigger_StatEvent             It triggers on the change of statistics value
+Outcome:    UD_ModOutcome_EquipDevice           Summons more devices
+```
+
+#### Modifier_SIL
+
+
+#### Modifier_NRE
+
