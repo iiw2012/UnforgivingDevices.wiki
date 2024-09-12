@@ -1,13 +1,13 @@
 ## Custom Modifiers
 
-#### UD_Modifier_Armor
+#### Armor
 
+When equipping a device, adds keywords of the specified armor type and material to the base form and sets the armor rating.
 ```
+Script:     UD_Modifier_Armor
 NameFull:   Armor
 NameAlias:  ARM
 Tags:       
-
-When equipping a device, adds keywords of the specified armor type and material to the base form and sets the armor rating.
 
 Parameters:
     [0]     String      Armor type: Light, Heavy.
@@ -17,31 +17,31 @@ Parameters:
     [2]     Int         Armor value
 ```
 
-#### UD_Modifier_BoundWeapon
+#### Bound Weapon 
 
+When actor unsheathes a weapon, the specified form is summoned and forced instead. It could be used in conjunction with conjuration weapon spells.
 ```
+Script:     UD_Modifier_BoundWeapon
 NameFull:   Bound Weapon
 NameAlias:  BWE
-Tags:       
-
-When actor unsheathes a weapon, the specified form is summoned instead
+Tags:       CMB (Combat modifier)
 
 Parameters:
 
 Form arguments:
     Form1   Weapon/Spell/FormList   Bound Weapon or Spell to force equip (or FormList with possible spells/weapons)
      
-    Form2   Spell                   (optional) Spell that summons bound weapon specified in Form1
+    Form2   Spell                   (optional) Conjuration spell that summons bound weapon specified in Form1
 ```
 
-#### UD_Modifier_CheapLocks
+#### Cheap Locks
 
+Devices locks can get randomely jammed over time or when wearer is attacked
 ```
+Script:     UD_Modifier_CheapLocks
 NameFull:   Cheap Locks
 NameAlias:  CLO
 Tags:       
-
-Devices locks can get randomely jammed over time or when wearer is attacked
 
 Parameters:
     [0]     Float   (optional) Chance to get jammed lock every hour
@@ -54,15 +54,14 @@ Parameters:
                     Default value: 0.0 % per damage point
 ```
 
-#### UD_Modifier_Demanding
+#### Demanding
 
-
+Wearer have to pay for every escape attempt
 ```
+Script:     UD_Modifier_Demanding
 NameFull:   Demanding
 NameAlias:  DEM
 Tags:       
-
-Wearer have to pay for every escape attempt
 
 Parameters:
     [0]     Int     (optional) Minimum value of coefficient A (absolute value)
