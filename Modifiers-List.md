@@ -187,27 +187,29 @@ Conflicts:
 ```
 </details>
 
-#### UD_Modifier_Destroy
+### Destroy
+
+Device will be destroyed on removal
 
 ```
+Script:     UD_Modifier_Destroy
 NameFull:   Destroy
 NameAlias:  DOR
 Tags:       
-
-This device will be destroyed on removal
 
 Parameters:
     None
 ```
 
-#### UD_Modifier_Evolve
-
-```
-NameFull:   Evolve
-NameAlias:  EVL
-Tags:       
+### Evolve
 
 Device will evolve after certain condition is fullfiled
+
+```
+Script:     UD_Modifier_Evolve
+NameFull:   Evolve
+NameAlias:  EVL
+Tags:       EVL
 
 Parameters:
     [0]     Int     (optional) Type of monitored value
@@ -234,41 +236,15 @@ Example:
     1,3     = Evolves after 3 actor orgasms
 ```
 
-#### UD_Modifier_Heal
+### Loose
+
+Device is loose, allowing wearer to struggle from it even when they have tied hands
 
 ```
-NameFull:   Mass regeneration
-NameAlias:  MRG
-Tags:       
-
-This device restores the durability of all equipment over time
-
-Parameters:
-    [0]     Float   Regeneration ability per game day
-```
-#### UD_Modifier_HMA
-```
-NameFull:   Hour Manifest
-NameAlias:  HMA
-Tags:       
-
-There is chance that wearer will be every hour locked in new manifested device
-
-Parameters:
-    [0]     Int     Chance to summon and lock random device (see UDCustomDeviceMain::ManifestDevices) on the wearer every hour.
-                        
-    [1]     Int     (optional) Number of devices to summon
-                    Default value: 1
-```
-
-#### UD_Modifier_Loose
-
-```
+Script:     UD_Modifier_Loose
 NameFull:   Loose
 NameAlias:  LOS
-Tags:       
-
-Device is loose, allowing to wearer to struggle from it even when they have tied hands
+Tags:       ACS (Access)
 
 Parameters:
     [0]     Float   (optional) The accessibility of the device (0.0 - 1.0). Used to check accessibility in 
@@ -276,14 +252,50 @@ Parameters:
                     Default value: 0.0
 ```
 
-#### UD_Modifier_LootGold
+<details>
+  <summary>Patcher preset #1</summary>
 
 ```
-NameFull: Gold loot
-NameAlias: LG
-Tags:       
+    Preset Name:     General
+    Preffered:       
 
-Escaping device will reward actor with gold
+Modifier configuration
+    DataStr_Easy:    1.00
+    DataStr_Ground:  0.25
+    DataStr_Hard:    0.05
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            100
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     ACS
+    Global tags:     
+```
+</details>
+
+### Gold loot
+
+Escaping device will reward wearer with some gold
+
+```
+Script:    UD_Modifier_LootGold
+NameFull:  Gold loot
+NameAlias: LG
+Tags:      GOLD+
 
 Parameters:
     [0]     Int     (optional) Minimum value of coefficient A (absolute value)
@@ -307,14 +319,15 @@ Example:
     100,500,10      = Actor with lvl 5 will get gold in range (100; 500) + 5 * (10; 10) or (150; 550)
 ```
 
-#### UD_Modifier_LootItem
-
-```
-NameFull:   Loot Item
-NameAlias:  LI
-Tags:       
+### Loot Item
 
 Upon release from the device, the actor will receive items as a reward
+
+```
+Script:     UD_Modifier_LootItem
+NameFull:   Loot Item
+NameAlias:  LI
+Tags:       LOOT+
 
 Parameters:
     [0]     Int     (optional) Number of items from Form1 to award
@@ -340,14 +353,15 @@ Example:
     1,2,3           Reward actor with 1x Form1, 2x Form2, 3x Form3 (if filled)
 ```
 
-#### UD_Modifier_Midas
+### Midas
+
+Device generates small amount of gold every hour
 
 ```
+Script:     UD_Modifier_Midas
 NameFull:   Midas
 NameAlias:  MDS
-Tags:       
-
-This device generates a small amount of gold every hour
+Tags:       GOLD+
 
 Parameters:
     [0]     Int     (optional) Minimum value of coefficient A (absolute value)
@@ -367,14 +381,50 @@ Example:
     where A and B are in ranges defined by parameters above
 ```
 
-#### UD_Modifier_OMA
+<details>
+  <summary>Patcher preset #1</summary>
 
 ```
+    Preset Name:     General
+    Preffered:       
+
+Modifier configuration
+    DataStr_Easy:    10,100,1,10
+    DataStr_Ground:  5,25,2,4
+    DataStr_Hard:    1,10,1,2
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            20
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     GOLD+ GOLD- LOOT+ LOOT-
+    Global tags:     
+```
+</details>
+
+### Orgasm Manifest
+
+Every time wearer orgasms, there is chance that another device will manifest
+
+```
+Script:     UD_Modifier_OMA
 NameFull:   Orgasm Manifest
 NameAlias:  OMA
-Tags:       
-
-Everytime wearer orgasms, there is chance that device will manifest
+Tags:       MAN
 
 Parameters:
     [0]     Int     Chance to summon and lock random device (see UDCustomDeviceMain::ManifestDevices) on the wearer after orgasm.
@@ -383,32 +433,69 @@ Parameters:
                     Default value: 1
 ```
 
-#### UD_Modifier_Regen
+### Regeneration
+
+Device slowly repairs itself
 
 ```
+Script:     UD_Modifier_Regen
 NameFull:   Regeneration
 NameAlias:  REG
-Tags:       
-
-Device will slowly repair itself
+Tags:       REG
 
 Parameters:
     [0]     Float   Regeneration ability per game day
 ```
 
-#### UD_Modifier_Sentient
-
-```
-NameFull:   Sentient
-NameAlias:  SNT
-Tags:       
+### Sentient
 
 Device is sentient, and can activate other devices when in danger
+
+```
+Script:     UD_Modifier_Sentient
+NameFull:   Sentient
+NameAlias:  SNT
+Tags:       SNT
 
 Parameters:
     [0]     Int     How sentient is this device (0 - 100)
                     Default value: 0
 ```
+
+<details>
+  <summary>Patcher preset #1</summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+
+Modifier configuration
+    DataStr_Easy:    5
+    DataStr_Ground:  20
+    DataStr_Hard:    50
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            10
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     SNT
+    Global tags:     
+```
+</details>
 
 #### UD_Modifier_Armor (alternative decoration)
 
