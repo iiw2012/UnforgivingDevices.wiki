@@ -1,8 +1,9 @@
 ## Custom Modifiers
 
-#### Armor
+### Armor
 
-When equipping a device, adds keywords of the specified armor type and material to the base form and sets the armor rating.
+This modifier adds armor attributes to the device: keywords of type, material, and armor value.
+Since these attributes is applied to the base form, this modifier should be used with caution and only in manual editing.
 ```
 Script:     UD_Modifier_Armor
 NameFull:   Armor
@@ -17,9 +18,9 @@ Parameters:
     [2]     Int         Armor value
 ```
 
-#### Bound Weapon 
+### Bound Weapon 
 
-When actor unsheathes a weapon, the specified form is summoned and forced instead. It could be used in conjunction with conjuration weapon spells.
+When actor unsheathes a weapon, the specified form is summoned and forced instead. It could be used in conjunction with summon weapon spells.
 ```
 Script:     UD_Modifier_BoundWeapon
 NameFull:   Bound Weapon
@@ -34,7 +35,42 @@ Form arguments:
     Form2   Spell                   (optional) Conjuration spell that summons bound weapon specified in Form1
 ```
 
-#### Cheap Locks
+<details>
+  <summary>Patcher preset #1</summary>
+
+```
+    Preset Name:     General
+    Preffered:       zad_DeviousGloves
+
+Modifier configuration
+    DataStr_Easy:    
+    DataStr_Ground:  
+    DataStr_Hard:    
+
+    DataForm1:       List of summoned weapon
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            15.0
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.20
+    
+Conflicts:
+    Device tags:     
+    Global tags:     
+```
+</details>
+
+### Cheap Locks
 
 Devices locks can get randomely jammed over time or when wearer is attacked
 ```
@@ -54,14 +90,49 @@ Parameters:
                     Default value: 0.0 % per damage point
 ```
 
-#### Demanding
+<details>
+  <summary>Patcher preset #1</summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+
+Modifier configuration
+    DataStr_Easy:    5, 5, 5
+    DataStr_Ground:  15,10,0
+    DataStr_Hard:    50,15,1
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25.0
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.20
+    
+Conflicts:
+    Device tags:     
+    Global tags:     
+```
+</details>
+
+### Demanding
 
 Wearer have to pay for every escape attempt
 ```
 Script:     UD_Modifier_Demanding
 NameFull:   Demanding
 NameAlias:  DEM
-Tags:       
+Tags:       GOLD-
 
 Parameters:
     [0]     Int     (optional) Minimum value of coefficient A (absolute value)
@@ -80,6 +151,41 @@ Example:
     GoldVaue = A + B * <level>
     where A and B are in ranges defined by parameters above
 ```
+
+<details>
+  <summary>Patcher preset #1</summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+
+Modifier configuration
+    DataStr_Easy:     3, 7, 1, 3
+    DataStr_Ground:   5,15, 3,10
+    DataStr_Hard:    30,70,10,30
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.20
+    
+Conflicts:
+    Device tags:     GOLD+ GOLD- ITEM+ ITEM-
+    Global tags:     
+```
+</details>
 
 #### UD_Modifier_Destroy
 
