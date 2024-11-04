@@ -309,3 +309,9 @@ For example:
 - `GOLD+` - the modifier gives gold to the Player. Adding modifiers with `GOLD+` and `GOLD-` tags may cause a conflict.
 - `EVL` - the modifier causes the device to evolve. Modifiers that rely on device removal events may not work properly.
 - `UNQ` - the modifier has a unique (quest) effect. Adding other modifiers with this tag can lead to unpredictable results.
+
+## TODO
+
+The patcher could consider additional parameters when adding modifiers:
+- Location (e.g. dungeon themed devices)
+- Active quests
