@@ -1,15 +1,15 @@
 ## Used tags
-- ESP
-- CMB
-- GOLD+, GOLD-
-- ITEM+, ITEM-
-- LOOT+, LOOT-
-- REG
-- MREG
-- EVL
-- ACS
-- SNT
-- UNQ
+- **ESP** - changes form in ESP;
+- **CMB** - changes combat flow;
+- **LOCK** - interferes with locks mechanic;
+- **GOLD+**, **GOLD-** - gives or demands gold or other currency;
+- **ITEM+**, **ITEM-** - gives or demands items;
+- **REG+**, **REG-** - regeneration or corrosion of a single device;
+- **MREG+**, **MREG-** - regeneration or corrosion of multiple devices;
+- **EVL** - leads to the device evolution;
+- **ACS** - interferes with device accessibility;
+- **SNT** - adds complex (pseudo-intelligent) behavior;
+- **UNQ** - unique and exclusive modifier;
 - 
 
 ## Custom Modifiers
@@ -96,7 +96,7 @@ Devices locks can get randomely jammed over time or when wearer is attacked
 Script:     UD_Modifier_CheapLocks
 NameFull:   Cheap Locks
 NameAlias:  CLO
-Tags:       
+Tags:       LOCK
 
 Parameters:
     [0]     Float   (optional) Chance to get jammed lock every hour
@@ -346,7 +346,7 @@ Upon release from the device, the actor will receive items as a reward
 Script:     UD_Modifier_LootItem
 NameFull:   Loot Item
 NameAlias:  LI
-Tags:       LOOT+
+Tags:       ITEM+
 
 Parameters:
     [0]     Int     (optional) Number of items from Form1 to award
@@ -430,7 +430,7 @@ Probability
     Dispersion:      0.3
     
 Conflicts:
-    Device tags:     GOLD+ GOLD- LOOT+ LOOT-
+    Device tags:     GOLD+ GOLD- ITEM+ ITEM-
     Global tags:     
 ```
 </details>
