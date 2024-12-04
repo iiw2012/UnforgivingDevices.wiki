@@ -1,3 +1,17 @@
+## Used tags
+- ESP
+- CMB
+- GOLD+, GOLD-
+- ITEM+, ITEM-
+- LOOT+, LOOT-
+- REG
+- MREG
+- EVL
+- ACS
+- SNT
+- UNQ
+- 
+
 ## Custom Modifiers
 
 ### Armor
@@ -8,7 +22,7 @@ Since these attributes is applied to the base form, this modifier should be used
 Script:     UD_Modifier_Armor
 NameFull:   Armor
 NameAlias:  ARM
-Tags:       
+Tags:       ESP (changes esp form)
 
 Parameters:
     [0]     String      Armor type: Light, Heavy.
@@ -16,6 +30,11 @@ Parameters:
     [1]     String      Armor material like in keyword ArmorMaterial*** (see FormList MaterialsArmor)
         
     [2]     Int         Armor value
+```
+Settings string example (to use in presets):
+```
+Values: Heavy,Ebony,22
+Types:  S,S,I
 ```
 
 ### Bound Weapon 
