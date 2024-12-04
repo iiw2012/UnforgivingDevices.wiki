@@ -5,6 +5,10 @@ The patcher could consider additional parameters when adding modifiers:
 - Which game mod the device is from.
   - You can use hidden modifiers to adapt devices from other mods. For example, DD Equip, that has a custom device script.
 
+### UI
+
+Collect information about modifier tags and output as a summary of possible manifestations in the UI.
+
 ### New modifiers
 
 #### Raw ideas #1
