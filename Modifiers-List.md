@@ -4,13 +4,16 @@
 - **LOCK** - interferes with locks mechanic;
 - **GOLD+**, **GOLD-** - gives or demands gold or other currency;
 - **ITEM+**, **ITEM-** - gives or demands items;
-- **REG+**, **REG-** - regeneration or corrosion of a single device;
-- **MREG+**, **MREG-** - regeneration or corrosion of multiple devices;
+- **REG**, **COR** - regeneration or corrosion of a single device;
+- **MREG**, **MCOR** - regeneration or corrosion of multiple devices;
 - **EVL** - leads to the device evolution;
 - **ACS** - interferes with device accessibility;
 - **SNT** - adds complex (pseudo-intelligent) behavior;
 - **UNQ** - unique and exclusive modifier;
-- 
+- **MAN** - manifests additional devices;
+- **ESC** - provides an alternative way to escape device;
+- **HARD** - has hardcore effects that can lead to almost hopeless situations
+- **AI** - messes with NPC's AI
 
 ## Custom Modifiers
 
@@ -31,11 +34,6 @@ Parameters:
         
     [2]     Int         Armor value
 ```
-Settings string example (to use in presets):
-```
-Values: Heavy,Ebony,22
-Types:  S,S,I
-```
 
 ### Bound Weapon 
 
@@ -53,13 +51,13 @@ Form arguments:
      
     Form2   Spell                   (optional) Conjuration spell that summons bound weapon specified in Form1
 ```
-
 <details>
-  <summary>Patcher preset #1</summary>
+  <summary><b>Patcher preset #1</b></summary>
 
 ```
     Preset Name:     General
     Preffered:       zad_DeviousGloves
+    Forbidden:       zad_DeviousBondageMittens
 
 Modifier configuration
     DataStr_Easy:    
@@ -84,8 +82,8 @@ Probability
     Dispersion:      0.20
     
 Conflicts:
-    Device tags:     
-    Global tags:     
+    Device tags:     CMB
+    Global tags:     CMB
 ```
 </details>
 
@@ -110,11 +108,12 @@ Parameters:
 ```
 
 <details>
-  <summary>Patcher preset #1</summary>
+  <summary><b>Patcher preset #1</b></summary>
 
 ```
     Preset Name:     General
     Preffered:       
+    Forbidden:       
 
 Modifier configuration
     DataStr_Easy:    5, 5, 5
@@ -172,11 +171,12 @@ Example:
 ```
 
 <details>
-  <summary>Patcher preset #1</summary>
+  <summary><b>Patcher preset #1</b></summary>
 
 ```
     Preset Name:     General
     Preffered:       
+    Forbidden:       
 
 Modifier configuration
     DataStr_Easy:     3, 7, 1, 3
@@ -272,11 +272,12 @@ Parameters:
 ```
 
 <details>
-  <summary>Patcher preset #1</summary>
+  <summary><b>Patcher preset #1</b></summary>
 
 ```
     Preset Name:     General
     Preffered:       
+    Forbidden:       
 
 Modifier configuration
     DataStr_Easy:    1.00
@@ -401,11 +402,12 @@ Example:
 ```
 
 <details>
-  <summary>Patcher preset #1</summary>
+  <summary><b>Patcher preset #1</b></summary>
 
 ```
     Preset Name:     General
     Preffered:       
+    Forbidden:       
 
 Modifier configuration
     DataStr_Easy:    10,100,1,10
@@ -482,11 +484,12 @@ Parameters:
 ```
 
 <details>
-  <summary>Patcher preset #1</summary>
+  <summary><b>Patcher preset #1</b></summary>
 
 ```
     Preset Name:     General
     Preffered:       
+    Forbidden:       
 
 Modifier configuration
     DataStr_Easy:    5
@@ -516,16 +519,56 @@ Conflicts:
 ```
 </details>
 
-#### UD_Modifier_Armor (alternative decoration)
+### Sentient
 
-**Name:** Armor<br/>
-**Alias:** ARM<br/>
-**Description:** When equipping a device, adds keywords of the specified armor type and material to the base form, as well as sets the armor rating.
-| Parameter  | Type    | Default Value | Description |
-|------------|---------|---------------|-------------|
-| DataStr[0] | String  | Light         | Armor type (Light or Heavy)  |
-| DataStr[1] | String  | Leather       | Armor material (Ebony, Leather, Iron, Steel etc)  |
-| DataStr[2] | Int     | 0             | Armor value |
+Device is sentient, and can activate other devices when in danger
+
+```
+Script:     UD_Modifier_Sentient
+NameFull:   Sentient
+NameAlias:  SNT
+Tags:       SNT
+
+Parameters:
+    [0]     Int     How sentient is this device (0 - 100)
+                    Default value: 0
+```
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    5
+    DataStr_Ground:  20
+    DataStr_Hard:    50
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            10
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     SNT
+    Global tags:     
+```
+</details>
 
 ## Combo Modifiers
 
@@ -1144,7 +1187,7 @@ Outcome:    UD_ModOutcome_AddGold               Summons gold (or any other curre
 ```
 NameFull:   Rewards with an item
 NameAlias:  AIT
-Tags:       LOOT+
+Tags:       ITEM+
 
 Wearer will get an item when the device is removed
 
