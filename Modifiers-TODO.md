@@ -28,7 +28,7 @@ Modifiers that have presets with RequiredTags should be checked and applied last
 
 Collect information about modifier tags and output as a summary of possible manifestations in the UI.
 
-Realize the mechanics of hiding some modifiers in the interface.
+Hidden modifiers.
 
 Identification of unfamiliar modifiers. (see ConcealmentPower property on UD_Modifier)
 
