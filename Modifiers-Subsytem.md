@@ -231,6 +231,11 @@ Float Function PatchModifierCheckAndAddOverride(UD_CustomDevice_RenderScript akD
 ### Presets for the Patcher
 
 In the basic implementation, when Patcher adds a modifier to a device, the most suitable preset is searched and a configuration is generated according to it. The preset is implemented as a script, which is bound to the same quest alias as the modifier script. In total, up to three presets can be bound to an alias. Each preset is a separate trivial script inherited from the base script `UD_Patcher_ModPreset`, which allows you to quickly find and distinguish them from each other in the modifier functions.
+```papyrus
+Scriptname UD_Patcher_ModPreset1 extends UD_Patcher_ModPreset
+Scriptname UD_Patcher_ModPreset2 extends UD_Patcher_ModPreset
+Scriptname UD_Patcher_ModPreset3 extends UD_Patcher_ModPreset
+```
 
 There are no settings left in the Modifier itself for the Patcher. Therefore, if there are no Preset scripts added to the Modifier alias, it will not be processed by the Patcher.
 
@@ -239,21 +244,14 @@ There are no settings left in the Modifier itself for the Patcher. Therefore, if
 See `UD_Patcher_ModPreset` and function `Int Function CheckDevice(UD_CustomDevice_RenderScript akDevice)` for the reference.
 
 Several filters are used to discard incompatible presets and select the best of the remaining:
-1. Checking for the forbidden types of devices defined by keywords.
-2. Checking for the conflicted tags from modifiers already assigned to the patched device.
-3. Checking for the favorable types of devices defined by keywords. If any of the favored device types are specified, the preset becomes exclusive for that device type. And this preset becomes more favored than other presets if there are any.
+1. Checking that the preset is for the player's device, the NPC's device, or both
+2. Checking for the forbidden types of devices defined by keywords.
+3. Checking for the conflicted tags from modifiers already assigned to the patched device.
+4. Checking for the conflicted tags from modifiers on all worn devices.
+5. Checking for the favorable types of devices defined by keywords. If any of the favored device types are specified, the preset becomes exclusive for that device type. And this preset becomes more favored than other presets if there are any.
+6. Checking for required tags on existed modifiers. Even if the necessary tags are not found, the Patcher will make another attempt to add this modifier in the last pass.
 
-All settings are stored in public properties that could be configured in plugin.
-```papyrus
-Keyword[]   Property PreferredDevices                   Auto
-Keyword[]   Property ForbiddenDevices                   Auto
-String[]    Property ConflictedModTags                  Auto
-```
-
-#### MCM Configuration
-
-The user has access to the preset settings on the MCM page. He can change the applicability, probability and parameters with which the modifier configuration is generated.
-
+All these settings are stored in public properties that could be configured in plugin.
 ```papyrus
 ;/  Variable: ApplicableToNPC
     Indicates that this modifier can be applied to devices on NPCs
@@ -263,8 +261,37 @@ Bool        Property ApplicableToNPC            = True  Auto
 ;/  Variable: ApplicableToPlayer
     Indicates that this modifier can be applied to devices on the Player
 /;
-Bool        Property ApplicableToPlayer         = True  Auto
+;/  Variable: PreferredDevices
+    This preset is exclusive to devices with any of the specified keywords
+/;
+Keyword[]   Property PreferredDevices                   Auto
 
+;/  Variable: ForbiddenDevices
+    This preset is not compatible with devices with any of the specified keywords
+/;
+Keyword[]   Property ForbiddenDevices                   Auto
+
+;/  Variable: ConflictedDeviceModTags
+    Modifier tags on the device that conflict with this preset
+/;
+String[]    Property ConflictedDeviceModTags            Auto
+
+;/  Variable: ConflictedGlobalModTags
+    Modifier tags on all worn devices that conflict with this preset
+/;
+String[]    Property ConflictedGlobalModTags            Auto
+
+;/  Variable: RequiredDeviceModTags
+    Modifier tags on the device that needed by this preset
+/;
+String[]    Property RequiredDeviceModTags              Auto
+```
+
+#### Probability of adding
+
+After compatibility checks each modifier has an element of chance that it will be added or not.
+
+```papyrus
 ;/  Variable: BaseProbability
     Base probability of applying this modifier
 /;
@@ -274,17 +301,12 @@ Float       Property BaseProbability            = 100.0 Auto
     Indicates that the probability is normalized to the allowed number of modifiers (softcap)
 /;
 Bool        Property IsNormalizedProbability    = True  Auto
-
-;/  Variable: BaseSeverity
-    Average modifier severity (mathematical expectation of the random variable on which the configuration is generated)
-/;
-Float       Property BaseSeverity               = 0.0   Auto
-
-;/  Variable: SeverityDispersion
-    Severity dispersion
-/;
-Float       Property SeverityDispersion         = 0.20  Auto
 ```
+`IsNormalizedProbability` property is responsible for the fact that as the total number of modifiers in the library increases, the probability of adding each of them (with this flag) will decrease, so that the total number of modifiers on the device remains close to the softcap.
+
+#### MCM Configuration
+
+The user has access to the preset settings on the MCM page. He can change the applicability, probability and parameters with which the modifier configuration is generated.
 
 #### Normally Distributed Values
 
