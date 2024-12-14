@@ -55,6 +55,7 @@ Form[]      Property UD_ModifiersDataForm5    auto
 Almost all events go through a manager that calls the appropriate modifier methods on each device of registered actors. 
 
 #### Modifier processor list
+
 ```papyrus
 Function GameLoaded()
 Function TimeUpdateSecond(Float afTime)
@@ -72,6 +73,8 @@ Function StatEvent(String asStatName, Int aiStatValue)
 Function Sleep(Float afDuration, Bool abInterrupted)
 Function ActorAction(Int aiActorAction, Form akSource)
 Function KillMonitor(ObjectReference akVictim, Int aiCrimeStatus)
+Function ItemAdded(Form akItemForm, Int aiItemCount, ObjectReference akSourceContainer, Bool abIsStolen)
+Function ItemRemoved(Form akItemForm, Int aiItemCount, ObjectReference akSourceContainer, Bool abIsStolen)
 ```
 
 ## Custom modifiers
@@ -261,6 +264,8 @@ Bool        Property ApplicableToNPC            = True  Auto
 ;/  Variable: ApplicableToPlayer
     Indicates that this modifier can be applied to devices on the Player
 /;
+Bool        Property ApplicableToPlayer         = True  Auto
+
 ;/  Variable: PreferredDevices
     This preset is exclusive to devices with any of the specified keywords
 /;
@@ -287,7 +292,7 @@ String[]    Property ConflictedGlobalModTags            Auto
 String[]    Property RequiredDeviceModTags              Auto
 ```
 
-#### Probability of adding
+#### Probability to assigning a modifier
 
 After compatibility checks each modifier has an element of chance that it will be added or not.
 
@@ -304,19 +309,70 @@ Bool        Property IsNormalizedProbability    = True  Auto
 ```
 `IsNormalizedProbability` property is responsible for the fact that as the total number of modifiers in the library increases, the probability of adding each of them (with this flag) will decrease, so that the total number of modifiers on the device remains close to the softcap.
 
-#### MCM Configuration
+#### Generating modifier parameters
 
-The user has access to the preset settings on the MCM page. He can change the applicability, probability and parameters with which the modifier configuration is generated.
+After the modifier has passed all the checks with a certain preset, it is needed to generate the parameters with which it will be present on the device. For this purpose, the preset has several properties.
+```papyrus
+;/  Variable: DataStr_Easy
+    Easiest DataStr configuration when adding a modifier with the Patcher
+/;
+String      Property DataStr_Easy                       Auto
+
+;/  Variable: DataStr_Ground
+    Medium DataStr configuration when adding a modifier with the Patcher
+    (Silly name to be displayed in the correct order)
+/;
+String      Property DataStr_Ground                     Auto
+
+;/  Variable: DataStr_Hard
+    Hardest DataStr configuration when adding a modifier with the Patcher
+/;
+String      Property DataStr_Hard                       Auto
+
+;/  Variable: DataStr_Types
+    Types of the parameters in configurations
+/;
+String      Property DataStr_Types                      Auto
+
+;/  Variable: Form1_Variants
+    List of possible values for the DataFormN when adding a modifier with the Patcher.
+    The easiest options come first.
+/;
+FormList    Property Form1_Variants                     Auto
+FormList    Property Form2_Variants                     Auto
+FormList    Property Form3_Variants                     Auto
+FormList    Property Form4_Variants                     Auto
+FormList    Property Form5_Variants                     Auto
+```
+
+The `DataStr_Easy`, `DataStr_Ground` and `DataStr_Hard` properties are used to create the DataStr parameter of the modifier instance on the device. The properties specify reference values that correspond to the easiest configuration, medium and maximum difficult configuration.
+
+For each parameter in `DataStr` values are generated in the range given by those reference configurations above using normally distributed numbers on the interval (-1;1).
+
+A normal distribution is also used to select the parameters of the `Form` type. It is assumed that `FormN_Variants` contains possible variants ordered by increasing diffculty.
 
 #### Normally Distributed Values
 
-Each preset has two extreme configurations (`DataStr_Easy` and `DataStr_Hard`) that apply, respectively, the easiest and hardest conditions for the actor.
+The parameters of the normal distribution are set in the properties below
 
-When a modifier is added to a device, its configuration is generated randomly. For each parameter in `DataStr` values are generated in the range given by the extreme configurations above using normally distributed numbers.
+```papyrus
+;/  Variable: BaseSeverity
+    Average modifier severity (mathematical expectation of the random variable on which the configuration is generated)
+/;
+Float       Property BaseSeverity               = 0.0   Auto
+
+;/  Variable: SeverityDispersion
+    Severity dispersion
+/;
+Float       Property SeverityDispersion         = 0.20  Auto
+```
+The graph below shows the probability densities for random distributions with different `Severity` and `Dispersion` parameters. In our context the easiest configuration is on the left and the hardest - on the right.
 
 ![image](https://github.com/user-attachments/assets/38c42acb-2c64-4626-a994-7fa2ba7689ea)
 
-The graph above shows the probability densities for random distributions with different `Severity` and `Dispersion` parameters. In our context the easiest configuration is on the left and the hardest - on the right.
+#### MCM Configuration
+
+The user has access to the preset settings on the MCM page. He can change the applicability, probability and parameters with which the modifier configuration is generated.
 
 ### How to avoid modifiers conflicts
 
