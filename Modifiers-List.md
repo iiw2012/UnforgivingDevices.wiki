@@ -14,6 +14,7 @@
 - **ESC** - provides an alternative way to escape device;
 - **HARD** - has hardcore effects that can lead to almost hopeless situations
 - **AI** - messes with NPC's AI
+- **GAME** - blocks minigame
 
 ## Custom Modifiers
 
@@ -25,8 +26,12 @@ Since these attributes is applied to the base form, this modifier should be used
 Script:     UD_Modifier_Armor
 NameFull:   Armor
 NameAlias:  ARM
-Tags:       ESP (changes esp form)
+Tags:       ESP
+```
+<details>
+  <summary><b>Configuration</b></summary>
 
+```
 Parameters:
     [0]     String      Armor type: Light, Heavy.
         
@@ -34,6 +39,7 @@ Parameters:
         
     [2]     Int         Armor value
 ```
+</details>
 
 ### Bound Weapon 
 
@@ -42,15 +48,21 @@ When actor unsheathes a weapon, the specified form is summoned and forced instea
 Script:     UD_Modifier_BoundWeapon
 NameFull:   Bound Weapon
 NameAlias:  BWE
-Tags:       CMB (Combat modifier)
-
+Tags:       CMB
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
-
+    None
+    
 Form arguments:
     Form1   Weapon/Spell/FormList   Bound Weapon or Spell to force equip (or FormList with possible spells/weapons)
      
     Form2   Spell                   (optional) Conjuration spell that summons bound weapon specified in Form1
 ```
+</details>
 <details>
   <summary><b>Patcher preset #1</b></summary>
 
@@ -95,7 +107,11 @@ Script:     UD_Modifier_CheapLocks
 NameFull:   Cheap Locks
 NameAlias:  CLO
 Tags:       LOCK
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Float   (optional) Chance to get jammed lock every hour
                     Default value: 0.0 % per hour
@@ -106,6 +122,7 @@ Parameters:
     [2]     Float   (optional) Chance that the lock will jam, proportional to the damage taken
                     Default value: 0.0 % per damage point
 ```
+</details>
 
 <details>
   <summary><b>Patcher preset #1</b></summary>
@@ -151,7 +168,11 @@ Script:     UD_Modifier_Demanding
 NameFull:   Demanding
 NameAlias:  DEM
 Tags:       GOLD-
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Int     (optional) Minimum value of coefficient A (absolute value)
                     Default value: 0
@@ -169,6 +190,7 @@ Example:
     GoldVaue = A + B * <level>
     where A and B are in ranges defined by parameters above
 ```
+</details>
 
 <details>
   <summary><b>Patcher preset #1</b></summary>
@@ -215,10 +237,15 @@ Script:     UD_Modifier_Destroy
 NameFull:   Destroy
 NameAlias:  DOR
 Tags:       
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     None
 ```
+</details>
 
 ### Evolve
 
@@ -229,7 +256,11 @@ Script:     UD_Modifier_Evolve
 NameFull:   Evolve
 NameAlias:  EVL
 Tags:       EVL
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Int     (optional) Type of monitored value
                         0 - Hours
@@ -254,6 +285,7 @@ Example:
     0,24.5  = Evolves after 1 day and half a hour
     1,3     = Evolves after 3 actor orgasms
 ```
+</details>
 
 ### Loose
 
@@ -264,12 +296,17 @@ Script:     UD_Modifier_Loose
 NameFull:   Loose
 NameAlias:  LOS
 Tags:       ACS (Access)
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Float   (optional) The accessibility of the device (0.0 - 1.0). Used to check accessibility in 
                     UD_CustomDevice_RenderScript::getAccesibility
                     Default value: 0.0
 ```
+</details>
 
 <details>
   <summary><b>Patcher preset #1</b></summary>
@@ -316,7 +353,11 @@ Script:    UD_Modifier_LootGold
 NameFull:  Gold loot
 NameAlias: LG
 Tags:      GOLD+
+```
+<details>
+<summary><b>Configuration</b></summary>
 
+```
 Parameters:
     [0]     Int     (optional) Minimum value of coefficient A (absolute value)
                     Default value: 0
@@ -338,6 +379,7 @@ Example:
     100,500,10,50   = Actor with lvl 10 will get gold in range (100; 500) + 10 * (10; 50) or (200; 1000)
     100,500,10      = Actor with lvl 5 will get gold in range (100; 500) + 5 * (10; 10) or (150; 550)
 ```
+</details>
 
 ### Loot Item
 
@@ -348,7 +390,11 @@ Script:     UD_Modifier_LootItem
 NameFull:   Loot Item
 NameAlias:  LI
 Tags:       ITEM+
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Int     (optional) Number of items from Form1 to award
                     Default value: 1
@@ -372,6 +418,7 @@ Example:
     1               Reward actor with 1x Form1,Form2,Form3 (if filled)
     1,2,3           Reward actor with 1x Form1, 2x Form2, 3x Form3 (if filled)
 ```
+</details>
 
 ### Midas
 
@@ -382,7 +429,11 @@ Script:     UD_Modifier_Midas
 NameFull:   Midas
 NameAlias:  MDS
 Tags:       GOLD+
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Int     (optional) Minimum value of coefficient A (absolute value)
                     Default value: 0
@@ -400,6 +451,7 @@ Example:
     GoldVaue = A + B * <level>
     where A and B are in ranges defined by parameters above
 ```
+</details>
 
 <details>
   <summary><b>Patcher preset #1</b></summary>
@@ -446,13 +498,18 @@ Script:     UD_Modifier_OMA
 NameFull:   Orgasm Manifest
 NameAlias:  OMA
 Tags:       MAN
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Int     Chance to summon and lock random device (see UDCustomDeviceMain::ManifestDevices) on the wearer after orgasm.
                     
     [1]     Int     (optional) Number of devices to summon
                     Default value: 1
 ```
+</details>
 
 ### Regeneration
 
@@ -463,10 +520,15 @@ Script:     UD_Modifier_Regen
 NameFull:   Regeneration
 NameAlias:  REG
 Tags:       REG
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Float   Regeneration ability per game day
 ```
+</details>
 
 ### Sentient
 
@@ -477,11 +539,16 @@ Script:     UD_Modifier_Sentient
 NameFull:   Sentient
 NameAlias:  SNT
 Tags:       SNT
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Int     How sentient is this device (0 - 100)
                     Default value: 0
 ```
+</details>
 
 <details>
   <summary><b>Patcher preset #1</b></summary>
@@ -528,11 +595,16 @@ Script:     UD_Modifier_Sentient
 NameFull:   Sentient
 NameAlias:  SNT
 Tags:       SNT
-
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
 Parameters:
     [0]     Int     How sentient is this device (0 - 100)
                     Default value: 0
 ```
+</details>
 
 <details>
   <summary><b>Patcher preset #1</b></summary>
