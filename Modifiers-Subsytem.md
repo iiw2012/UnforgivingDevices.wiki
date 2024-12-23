@@ -1,22 +1,25 @@
 ## Description
 
-Modifiers are scripts bound to the device that perceive various events around it and generate responses. For example, a modifier adds gold to the inventory when the player removes the device.
-Modifiers have certain properties and restrictions that they obey:
+Modifiers are scripts bound to the device that perceive various events around it and generate responses.
+
+For example, a modifier can add gold to the inventory when the player removes the device. Or a modifier can activate other devices when the player kills an enemy.
+
+Modifiers have certain properties and restrictions that they follow:
  - Each device can have no more than one modifier of each type.
  - Modifiers can be set in the armor script in esp, and/or added by the patcher when the device first appears in the inventory.
- - Modifier settings are set during its generation and are not changed afterwards.
- - Modifier settings of the same type are stored individually for each device.
- - Modifiers are processed only on equipped devices. And some events handled only for the player.
+ - Modifier parameters are set during its generation and are not changed afterwards.
+ - Modifier parameters are stored individually for each device.
+ - Modifiers are processed only on equipped devices.
 
 ### Implementation
 
 The modifier subsystem consists of several parts:
  - Modifier Manager - coordinates the whole system, collects and passes events to modifiers.
- - Modifiers Storages - self-registering containers of created modifiers.
- - Modifiers themselves - scripts on quest aliases that define the logic of modifier operation.
- - Modifiers Patcher Presets - parallel scripts on aliases that define the settings by which configs (DataStr and DataForms) are created when a modifier is added by the Patcher to a device.
+ - Modifiers Storages - self-registering containers with modifiers.
+ - Modifiers themselves - scripts on quest aliases that define how the modifiers work.
  - Configuration - each device has properties for storing configurations of applied modifiers.
- - Patcher - Patcher can also be used to distribute modifiers on devices, so it can be referred to this subsystem, although it is not a mandatory part of it.
+ - Patcher - Patcher can also be used to assign modifiers on devices, so it can be referred to this subsystem, although it is not a mandatory part of it.
+ - Modifiers Patcher Presets - parallel scripts on modifier aliases that define the settings by which parameters (DataStr and DataForms) are created when a modifier is added by the Patcher to a device.
  - There are also separate quests, scripts and methods that are scattered throughout the framework and help to collect events for the manager.
 
 #### Modifier Manager
