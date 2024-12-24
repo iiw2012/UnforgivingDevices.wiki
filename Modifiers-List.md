@@ -18,6 +18,8 @@
 
 ## Custom Modifiers
 
+This section describes modifiers with their own scripts.
+
 ### Armor
     
 This modifier adds armor attributes to the device: keywords of type, material, and armor value.
@@ -430,6 +432,10 @@ Conflicts:
 
 ## Triggers
 
+Triggers used in compound modifiers.
+
+The first 7 parameters from the `DataStr` and `DataForm3` are used to configure the triggers.
+
 ### On Combat Event
 
 It triggers on combat event
@@ -558,8 +564,8 @@ Parameters (DataStr):
     
     [6]     Float       (script) Device locked time in the moment of the last trigger (ingame hours)
 
-Forms:
-    Form1               Item or Keyword to filter demanded items
+Form arguments:
+    Form3               FormList, Form or Keyword to filter demanded items
     
 Example:
     
@@ -598,12 +604,12 @@ Parameters (DataStr):
     
     [6]     Float       (script) Timestamp of the last trigger
 
-Forms:
-    Form1               FormList, Form or Keyword to filter obtained items
+Form arguments:
+    Form3               FormList, Form or Keyword to filter obtained items
 
 Example:
     DataStr = 1,100,0,24        
-    Form1   = FoodSweetroll     It will be 100% triggered when wearer receives a Sweet Roll, 
+    Form3   = FoodSweetroll     It will be 100% triggered when wearer receives a Sweet Roll, 
                                 but not more than once every 24 hours
 ```
 </details>
@@ -1020,68 +1026,75 @@ Parameters in DataStr:
 
 ## Outcomes
 
-### UD_ModOutcome_ActivateDevice
+Outcomes used in compound modifiers.
+
+The parameters after the 7th from the `DataStr` string and `DataForm4`, `DataForm5` are used to configure the outcomes.
+
+### Activate Device(s)
+
+It activates worn device(s)
 
 ```
-NameFull: Activate
+Script:     UD_ModOutcome_ActivateDevice
+NameFull:   Activate Device(s)
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-Activates devices
-
 Parameters in DataStr (indices relative to DataStrOffset property):
-    [+0]    Int     (optional) Number of devices
-                    Default value: 1
+    [+0]    Int         (optional) Number of devices
+                        Default value: 1
                     
-    [+1]    String  (optional) Selection method (in general or for the devices in list akForm3)
-                        SELF or S       - self        
-                        FIRST or F      - first suitable device from the list (akForm3, akForm4 concatenated together)
-                        RANDOM or R     - random device from the list (akForm3, akForm4 concatenated together)
-                    Default value: R
+    [+1]    String      (optional) Selection method (in general or for the devices in list akForm3)
+                            SELF or S       - self        
+                            FIRST or F      - first suitable device from the list (akForm3, akForm4 concatenated together)
+                            RANDOM or R     - random device from the list (akForm3, akForm4 concatenated together)
+                        Default value: R
                    
-    [+2]    String  (optional) Selection method for the devices in list akForm4
+    [+2]    String      (optional) Selection method for the devices in list akForm4
 
 Form arguments:
-    Form4 - Single device keyword to activate or FormList with keywords.
-    Form5 - Single device keyword to activate or FormList with keywords.
+    Form4               Single device keyword to activate or FormList with keywords.
+    
+    Form5               Single device keyword to activate or FormList with keywords.
 
 Example:
-    1,FIRST     One device will be activated. The first suitable device from the list in Form4 will be selected by its keyword, 
-                starting from the top one.
-    5,F,R       Five devices will be activated. First the matching devices will be selected from the list in Form4, and 
-                then the remaining number will be selected randomly from the list in Form5.
+    ,,,,,,,1,FIRST      One device will be activated. The first suitable device from the list in Form4 will be selected by its keyword, 
+                        starting from the top one.
+    ,,,,,,,5,F,R        Five devices will be activated. First the matching devices will be selected from the list in Form4, and 
+                        then the remaining number will be selected randomly from the list in Form5.
 ```
 </details>
 
 
-### UD_ModOutcome_AddGold
+### Add Gold
+
+It adds gold (or any specified currency) to the wearer's inventory.
 
 ```
-NameFull: Add Gold
+Script:     UD_ModOutcome_AddGold
+NameFull:   Add Gold
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-Summons gold (or any other currency)
-
 Parameters in DataStr (indices relative to DataStrOffset property):
-    [+0]    Int     (optional) Minimum value of coefficient A (absolute value)
-                    Default value: 0
+    [+0]    Int         (optional) Minimum value of coefficient A (absolute value)
+                        Default value: 0
                     
-    [+1]    Int     (optional) Maximum value of coefficient A (absolute value)
-                    Default value: [+0]
+    [+1]    Int         (optional) Maximum value of coefficient A (absolute value)
+                        Default value: [+0]
                     
-    [+2]    Int     (optional) Minimum value of coefficient B (proportional to level)
-                    Default value: 0
+    [+2]    Int         (optional) Minimum value of coefficient B (proportional to level)
+                        Default value: 0
                     
-    [+3]    Int     (optional) Maximum value of coefficient B (proportional to level)
-                    Default value: [+2]
+    [+3]    Int         (optional) Maximum value of coefficient B (proportional to level)
+                        Default value: [+2]
 
 Form arguments:
-    Form4           If not None then it is used as currency to add
+    Form4               If not None then it is used as currency to add
     
 Example:
     GoldVaue = A + B * <level>
@@ -1089,52 +1102,138 @@ Example:
 ```
 </details>
 
+### Add Item
 
-### UD_ModOutcome_AddItem
+It adds item(s) to the wearer's inventory. The item can be equipped immediately.
 
 ```
-NameFull: Add Item
+Script:     UD_ModOutcome_AddItem
+NameFull:   Add Item
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-Summons items
-
 Parameters in DataStr (indices relative to DataStrOffset property):
-    [+0]    Int     (optional) Minimum number of items
-                    Default value: 1
+    [+0]    Int         (optional) Minimum number of items
+                        Default value: 1
                     
-    [+1]    Int     (optional) Maximum number of items
-                    Default value: [+0]
+    [+1]    Int         (optional) Maximum number of items
+                        Default value: [+0]
                     
-    [+2]    Int     (optional) Equip item (i.e. drink potion)
-                    Default value: 0 (False)
+    [+2]    Int         (optional) Equip item (i.e. drink potion)
+                        Default value: 0 (False)
 
 Form arguments:
-    Form4           Single item to add or FormList with items.
-    Form5           Single item to add or FormList with items.
+    Form4               Single item to add or FormList with items.
+    
+    Form5               Single item to add or FormList with items.
+
+Example:
+    DataStr = ,,,,,,,,1         
+    DataForm4 = <Lockpick>          Adds 1 lockpick to inventory
+
+    DataStr = ,,,,,,,0,0,1         
+    DataForm4 = <Health Potion>     Forces to drink health potion from inventory (if it exists)
+```
+</details>
+
+### Block minigames
+
+It prohibits or allows minigames for a while depending on the trigger.
+
+```
+Script:     UD_ModOutcome_BlockMinigame
+NameFull:   Block minigames
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
+    Parameters in DataStr (indices relative to DataStrOffset property):
+        [+0]    String      (optional) Initial state
+                                B   - mini-game is blocked
+                                A   - mini-game is allowed
+                            Default value: B (blocked)
+
+        [+1]    Float       (optional) The duration of the toggled state (in hours). After the specified time has elapsed, 
+                            the mini-game will be blocked if it was allowed by a trigger.
+                                pos. values         - actual duration.
+                                non-pos. values     - toggled state is lasted forever.
+                            Default value: 0.0 (Forever)
+
+        [+2]    Int         (optional) Repeat (used only when positive duration is set)
+                            Default value: 0 (False)
+
+        [+3]    String      (script) Current state
+
+        [+4]    Float       (script) Last trigger timestamp (in game hours) (used only when positive duration is set)
+
+    Example:
+        ,,,,,,,B,4.5,1      Minigames are initially blocked. After each trigger, minigames are allowed for the next 4.5 hours.
+        ,,,,,,,A            Minigames are initially allowed. After the trigger, all minigames are permanently blocked.
 ```
 </details>
 
 
-### UD_ModOutcome_CastSpell
+### Cast Spell
+
+It casts a spell on the wearer.
 
 ```
-NameFull: Cast Spell
+String:     UD_ModOutcome_CastSpell
+NameFull:   Cast Spell
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-Casts a spell
-
 Parameters in DataStr (indices relative to DataStrOffset property):
     None
 
 Form arguments:
-    Form3 - Spell to cast or FormLists with spells
-    Form4 - Spell to cast or FormLists with spells
+    Form4               Spell to cast or FormLists with spells
+    
+    Form5               Spell to cast or FormLists with spells
+
+Example:
+```
+</details>
+
+### Decrease Durability
+
+It decreases durability of the device(s).
+
+```
+String:     UD_ModOutcome_DecreaseDurability
+NameFull:   Decrease Durability
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
+Parameters in DataStr (indices relative to DataStrOffset property):
+    [+0]    Int         (optional) Number of positions (devices with suitable keywords) to corrode
+                        Default value: 1
+                    
+    [+1]    String      (optional) Selection method (in general or for the keyword in list akForm4)
+                            SELF or S       - decrease its own durability
+                            ALL or A        - decrease the durability of all devices
+                            FIRST or F      - first suitable keyword from the list (akForm4, akForm5 concatenated together)
+                            RANDOM or R     - random keyword from the list (akForm4, akForm5 concatenated together)
+                        Default value: SELF
+                    
+    [+2]    Float       Minimum amount (positive number) to decrease in %
+    
+    [+3]    Float       (optional) Maximum amount (positive number) to decrease in %
+                        Default value: [+2]
+
+Form arguments:
+    Form4               Single device keyword to corrode or FormList with keywords (may be None if SELF or ALL selection method is used).
+    
+    Form5               Single device keyword to corrode or FormList with keywords (may be None if SELF or ALL selection method is used).
+
+Example:
 ```
 </details>
 
