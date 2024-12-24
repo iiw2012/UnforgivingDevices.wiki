@@ -169,7 +169,8 @@ This device is extremely comfortable. You almost don't want to take it off.
 
 Changes the priority at which NPC tries to remove it.
 
-**TODO:** Make some effect of the modifier for the player.
+**Work in propgress**
+ - make some effect of the modifier for the player.
 
 ```
 Script:     UD_Modifier_Comfortable
@@ -429,12 +430,13 @@ Conflicts:
 
 ## Triggers
 
-### UD_ModTrigger_CombatEvent
+### On Combat Event
 
 It triggers on combat event
 
 ```
-NameFull: On Combat Event
+Script:     UD_ModTrigger_CombatEvent
+NameFull:   On Combat Event
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -459,12 +461,13 @@ Parameters (DataStr):
 ```
 </details>
 
-### UD_ModTrigger_Condition
+### On Condition Loss
 
 It triggers when the condition of the device is worsened.
 
-```    
-NameFull: On Condition Loss
+```
+Script:     UD_ModTrigger_Condition
+NameFull:   On Condition Loss
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -497,13 +500,13 @@ Example:
 ```
 </details>
 
-
-### UD_ModTrigger_DeviceEvent
+### On Device Event
 
 It triggers on device event(s): DeviceLocked, DeviceUnlocked or DeviceBroken.
 
 ```
-NameFull: On Device Event
+Sctipt:     UD_ModTrigger_DeviceEvent
+NameFull:   On Device Event
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -520,13 +523,98 @@ Parameters (DataStr):
 ```
 </details>
 
+### On Demand Item
 
-### UD_ModTrigger_Kill
+It triggers with a given chance after actor failed to obtain an item before time expires.
+
+**Work in progress**
+ - The set of parameters may change.
+
+```
+Sctipt:     UD_ModTrigger_ItemDemand
+NameFull:   On Demand Item
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
+Parameters (DataStr):
+    [0]     Int         (optional) Number of items demanded
+                        Default value: 1
+    
+    [1]     Float       (optional) Base probability to trigger (in %) at the end of the check period if actor failed to obtain items
+                        Default value: 100.0%
+    
+    [2]     Int         (optional) Only stolen items count
+                        Default value: 0 (False)
+                    
+    [3]     Float       (optional) The time given to obtain items (in hours)
+                        Default value: 8.0
+                    
+    [4]     Int         (optional) Repeat
+                        Default value: 0 (False)
+                    
+    [5]     Int         (script) Number of obtained items so far
+    
+    [6]     Float       (script) Device locked time in the moment of the last trigger (ingame hours)
+
+Forms:
+    Form1               Item or Keyword to filter demanded items
+    
+Example:
+    
+```
+</details>
+
+### On Obtain Item
+
+It triggers with a given chance after actor obtains an item.
+
+```
+Sctipt:     UD_ModTrigger_ItemObtain
+NameFull:   On Obtain Item
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
+Parameters (DataStr):
+    [0]     Int         (optional) Minimun number of items to trigger
+                        Default value: 1
+    
+    [1]     Float       (optional) Base probability to trigger (in %)
+                        Default value: 100.0%
+    
+    [2]     Float       (optional) Probability to trigger that is proportional to the accumulated value (number of obtained items)
+                        Default value: 0.0%
+                    
+    [3]     Float       (optional) Reset period (in hours). If negative then it triggers once
+                        Default value: -1.0 (It triggers once)
+                    
+    [4]     Int         (optional) Only stolen items count
+                        Default value: 0 (False)
+                    
+    [5]     Float       (script) Number of obtained items so far
+    
+    [6]     Float       (script) Timestamp of the last trigger
+
+Forms:
+    Form1               FormList, Form or Keyword to filter obtained items
+
+Example:
+    DataStr = 1,100,0,24        
+    Form1   = FoodSweetroll     It will be 100% triggered when wearer receives a Sweet Roll, 
+                                but not more than once every 24 hours
+```
+</details>
+
+### On Kill
 
 It triggers on kill. This trigger has a special behavior for the player's party. Since kill events by the player or his/her companions cannot be distinguished, these events activate triggers for all party members.
 
 ```
-NameFull: On Kill
+Script:     UD_ModTrigger_Kill
+NameFull:   On Kill
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -550,12 +638,13 @@ Parameters (DataStr):
 </details>
 
 
-### UD_ModTrigger_Orgasm
+### On Orgasm
 
-It triggers with a given chance after actor's orgasm
+It triggers with a given chance after actor's orgasm.
 
 ```
-NameFull: On Orgasm
+Script:     UD_ModTrigger_Orgasm
+NameFull:   On Orgasm
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -579,12 +668,13 @@ Parameters (DataStr):
 </details>
 
 
-### UD_ModTrigger_PsMage
+### On Mage Play Style
 
 It triggers from mage play style: using spells, progressing in specific skills.
 
 ```
-NameFull: On Mage Play Style
+Script:     UD_ModTrigger_PsMage    
+NameFull:   On Mage Play Style
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -603,12 +693,13 @@ Parameters:
 </details>
 
 
-### UD_ModTrigger_PsThief
+### On Thief Play Style
 
 It triggers from thief play style: using bows, progressing in specific skills, using lockpicks.
 
 ```
-NameFull: On Thief Play Style
+Script:     UD_ModTrigger_PsThief
+NameFull:   On Thief Play Style
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -627,12 +718,13 @@ Parameters:
 </details>
 
 
-### UD_ModTrigger_PsWarrior
+### On Warrior Play Style
 
 It triggers from warrior play style: using melee weapon, progressing in specific skills, taking physical damage.
 
-```   
-NameFull: On Warrior Play Style
+```
+Script:     UD_ModTrigger_PsWarrior
+NameFull:   On Warrior Play Style
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -650,13 +742,36 @@ Parameters:
 ```
 </details>
 
+### On SexLab Event
 
-### UD_ModTrigger_Sleep
+It triggers on sex event from SexLab Framework.
+**Work in progress**
+ - Not implemented.
+ 
+```
+Script:     UD_ModTrigger_SexLabEvent
+NameFull:   On SexLab Event
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```  
+Parameters (DataStr):
+    [0]     String      SexLab event name
+                            
+
+    [1]     Float       (optional) Base probability to trigger on event (in %)
+                        Default value: 100.0%
+```
+</details>
+
+### On Sleep
 
 It triggers with a given chance after sleep.
 
 ```
-NameFull: On Sleep
+Script:     UD_ModTrigger_Sleep
+NameFull:   On Sleep
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -681,12 +796,13 @@ Parameters in DataStr:
 </details>
 
 
-### UD_ModTrigger_SpellCast
+### On Spell Cast
 
 It triggers when actor casts a spell.
 
 ```
-NameFull: On Spell Cast
+Script:     UD_ModTrigger_SpellCast
+NameFull:   On Spell Cast
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -710,12 +826,13 @@ Parameters in DataStr:
 </details>
 
 
-### UD_ModTrigger_SpellHit
+### On Spell Hit
 
 It triggers when actor is hit with a spell.
 
 ```
-NameFull: On Spell Hit
+Script:     UD_ModTrigger_SpellHit
+NameFull:   On Spell Hit
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -739,16 +856,14 @@ Parameters in DataStr:
 </details>
 
 
-### UD_ModTrigger_StatEvent
+### On Statistics Change
 
 It triggers on the change of statistics value.
 
-Full list of stats you can find there: https://ck.uesp.net/wiki/ListOfTrackedStats
-
-Not all of them are functional.
+Full list of stats you can find there: https://ck.uesp.net/wiki/ListOfTrackedStats. Not all of these stats work, though. See the list of tested stats below.
 
 <details>
-  <summary>List of checked stats</summary>
+  <summary>List of tested stats</summary>
 
 ```
     asStatName                          aiStatValue
@@ -787,7 +902,8 @@ Bunnies Slaughtered                     NOPE
 </details>
 
 ```
-NameFull: On Statistics Change
+Script:     UD_ModTrigger_StatEvent
+NameFull:   On Statistics Change
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -815,12 +931,13 @@ Example:
 ```
 </details>
 
-### UD_ModTrigger_TimeHour
+### Hourly Trigger
 
 It triggers every hour with a given probability.
 
 ```
-NameFull: Hourly Trigger
+Script:     UD_ModTrigger_TimeHour
+NameFull:   Hourly Trigger
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -843,12 +960,13 @@ Parameters (DataStr):
 ```
 </details>
 
-### UD_ModTrigger_TimeSeconds
+### Fast Trigger
 
 It triggers every few seconds with a given probability.
 
 ```
-NameFull: Fast Trigger
+Script:     UD_ModTrigger_TimeSeconds
+NameFull:   Fast Trigger
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -871,12 +989,13 @@ Parameters (DataStr):
 ```
 </details>
 
-### UD_ModTrigger_WeaponHit
+### On Weapon Hit
 
 It triggers when actor is hit with a weapon.
 
 ```
-NameFull: On Weapon Hit
+Script:     UD_ModTrigger_WeaponHit
+NameFull:   On Weapon Hit
 ```
 
 <details><summary><b>Configuration</b></summary>
@@ -899,9 +1018,9 @@ Parameters in DataStr:
 ```
 </details>
 
-### Outcomes
+## Outcomes
 
-#### UD_ModOutcome_ActivateDevice
+### UD_ModOutcome_ActivateDevice
 
 ```
 NameFull: Activate
@@ -937,7 +1056,7 @@ Example:
 </details>
 
 
-#### UD_ModOutcome_AddGold
+### UD_ModOutcome_AddGold
 
 ```
 NameFull: Add Gold
@@ -971,7 +1090,7 @@ Example:
 </details>
 
 
-#### UD_ModOutcome_AddItem
+### UD_ModOutcome_AddItem
 
 ```
 NameFull: Add Item
@@ -999,7 +1118,7 @@ Form arguments:
 </details>
 
 
-#### UD_ModOutcome_CastSpell
+### UD_ModOutcome_CastSpell
 
 ```
 NameFull: Cast Spell
@@ -1020,7 +1139,7 @@ Form arguments:
 </details>
 
 
-#### UD_ModOutcome_EquipDevice
+### UD_ModOutcome_EquipDevice
 
 ```
 NameFull: Equip Device
@@ -1055,7 +1174,7 @@ Example:
 </details>
 
 
-#### UD_ModOutcome_Evolution
+### UD_ModOutcome_Evolution
 
 ```
 NameFull: Evolution
@@ -1077,7 +1196,7 @@ In case more then one FormX is filled, random one will be choosen
 </details>
 
 
-#### UD_ModOutcome_Quest
+### UD_ModOutcome_Quest
 
 ```
 Starts quest and/or sets stage
@@ -1099,7 +1218,7 @@ Form arguments:
 </details>
 
 
-#### UD_ModOutcome_RemoveDevice
+### UD_ModOutcome_RemoveDevice
 
 ```
 NameFull: Remove Device
@@ -1129,7 +1248,7 @@ Form arguments:
 </details>
 
 
-#### UD_ModOutcome_RestoreDurability
+### UD_ModOutcome_RestoreDurability
 
 ```
 NameFull: Restore Durability
@@ -1162,7 +1281,7 @@ Form arguments:
 </details>
 
 
-#### UD_ModOutcome_Scene
+### UD_ModOutcome_Scene
 
 ```
 NameFull: Scene
