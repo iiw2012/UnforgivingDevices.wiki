@@ -19,13 +19,14 @@
 ## Custom Modifiers
 
 ### Armor
-
+    
 This modifier adds armor attributes to the device: keywords of type, material, and armor value.
 Since these attributes is applied to the base form, this modifier should be used with caution and only in manual editing.
 ```
 Script:     UD_Modifier_Armor
 NameFull:   Armor
 NameAlias:  ARM
+Storage:    UD_ModifierSlots_Quest
 Tags:       ESP
 ```
 <details>
@@ -48,6 +49,7 @@ When actor unsheathes a weapon, the specified form is summoned and forced instea
 Script:     UD_Modifier_BoundWeapon
 NameFull:   Bound Weapon
 NameAlias:  BWE
+Storage:    UD_ModifierSlots_Quest
 Tags:       CMB
 ```
 <details>
@@ -106,6 +108,7 @@ Devices locks can get randomely jammed over time or when wearer is attacked
 Script:     UD_Modifier_CheapLocks
 NameFull:   Cheap Locks
 NameAlias:  CLO
+Storage:    UD_ModifierSlots_Quest
 Tags:       LOCK
 ```
 <details>
@@ -113,14 +116,14 @@ Tags:       LOCK
   
 ```
 Parameters:
-    [0]     Float   (optional) Chance to get jammed lock every hour
-                    Default value: 0.0 % per hour
+    [0]     Float       (optional) Chance to get jammed lock every hour
+                        Default value: 0.0
 
-    [1]     Float   (optional) Chance to get jammed lock when hit with a weapon
-                    Default value: 0.0 % per hit
-                        
-    [2]     Float   (optional) Chance that the lock will jam, proportional to the damage taken
-                    Default value: 0.0 % per damage point
+    [1]     Float       (optional) Chance to get jammed lock when hit with a weapon
+                        Default value: 0.0
+                    
+    [2]     Float       (optional) Chance that the lock will jam, proportional to the damage taken
+                        Default value: 0.0 per damage point
 ```
 </details>
 
@@ -133,7 +136,7 @@ Parameters:
     Forbidden:       
 
 Modifier configuration
-    DataStr_Easy:    5, 5, 5
+    DataStr_Easy:    5, 5, 0
     DataStr_Ground:  15,10,0
     DataStr_Hard:    50,15,1
 
@@ -148,7 +151,68 @@ Applied to
     NPC:             True
     
 Probability
-    Base:            25.0
+    Base:            15.0
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.20
+    
+Conflicts:
+    Device tags:     LOCK
+    Global tags:     
+```
+</details>
+
+### Comfortable
+
+This device is extremely comfortable. You almost don't want to take it off.
+
+Changes the priority at which NPC tries to remove it.
+
+**TODO:** Make some effect of the modifier for the player.
+
+```
+Script:     UD_Modifier_Comfortable
+NameFull:   Comfortable
+NameAlias:  COMF
+Storage:    UD_ModifierSlots_Quest
+Tags:       AI
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Parameters:
+    [0]     Int         How comfortable is this device (0 - 100) in the mean of GetAiPriority()
+                        Default value: 25
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    50
+    DataStr_Ground:  20
+    DataStr_Hard:    5
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          False
+    NPC:             True
+    
+Probability
+    Base:            10.0
     IsNormalized:    False
     
     Severity:        0.0
@@ -167,6 +231,7 @@ Wearer have to pay for every escape attempt
 Script:     UD_Modifier_Demanding
 NameFull:   Demanding
 NameAlias:  DEM
+Storage:    UD_ModifierSlots_Quest
 Tags:       GOLD-
 ```
 <details>
@@ -174,17 +239,17 @@ Tags:       GOLD-
   
 ```
 Parameters:
-    [0]     Int     (optional) Minimum value of coefficient A (absolute value)
-                    Default value: 0
+    [0]     Int         (optional) Minimum value of coefficient A (absolute value)
+                        Default value: 0
                         
-    [1]     Int     (optional) Maximum value of coefficient A (absolute value)
-                    Default value: Parameter [0]
+    [1]     Int         (optional) Maximum value of coefficient A (absolute value)
+                        Default value: Parameter [0]
                         
-    [2]     Int     (optional) Minimum value of coefficient B (proportional to device level)
-                    Default value: 0
+    [2]     Int         (optional) Minimum value of coefficient B (proportional to device level)
+                        Default value: 0
                         
-    [3]     Int     (optional) Maximum value of coefficient B (proportional to device level)
-                    Default value: Parameter [2]
+    [3]     Int         (optional) Maximum value of coefficient B (proportional to device level)
+                        Default value: Parameter [2]
     
 Example:
     GoldVaue = A + B * <level>
@@ -216,7 +281,7 @@ Applied to
     NPC:             True
     
 Probability
-    Base:            25.0
+    Base:            15.0
     IsNormalized:    True
     
     Severity:        0.0
@@ -236,6 +301,7 @@ Device will be destroyed on removal
 Script:     UD_Modifier_Destroy
 NameFull:   Destroy
 NameAlias:  DOR
+Storage:    UD_ModifierSlots_Quest
 Tags:       
 ```
 <details>
@@ -247,46 +313,6 @@ Parameters:
 ```
 </details>
 
-### Evolve
-
-Device will evolve after certain condition is fullfiled
-
-```
-Script:     UD_Modifier_Evolve
-NameFull:   Evolve
-NameAlias:  EVL
-Tags:       EVL
-```
-<details>
-  <summary><b>Configuration</b></summary>
-  
-```
-Parameters:
-    [0]     Int     (optional) Type of monitored value
-                        0 - Hours
-                        1 - Orgasms
-                       -1 - Device have already evolved
-                    Default value: 0 (Hours)
-                    
-    [1]     Variant (optional) Amount of value required to evolve
-                        Hours -> Float
-                        Orgasms -> Int
-                    Default value: 6.0
-
-Form arguments:
-    Form1           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
-    Form2           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
-    Form3           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
-    Form4           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
-    Form5           Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
-    In case more then one FormX is filled, random one will be choosen
-
-Example:
-    0,24.5  = Evolves after 1 day and half a hour
-    1,3     = Evolves after 3 actor orgasms
-```
-</details>
-
 ### Loose
 
 Device is loose, allowing wearer to struggle from it even when they have tied hands
@@ -295,6 +321,7 @@ Device is loose, allowing wearer to struggle from it even when they have tied ha
 Script:     UD_Modifier_Loose
 NameFull:   Loose
 NameAlias:  LOS
+Storage:    UD_ModifierSlots_Quest
 Tags:       ACS (Access)
 ```
 <details>
@@ -332,7 +359,7 @@ Applied to
     NPC:             True
     
 Probability
-    Base:            100
+    Base:            50
     IsNormalized:    True
     
     Severity:        0.0
@@ -344,192 +371,6 @@ Conflicts:
 ```
 </details>
 
-### Gold loot
-
-Escaping device will reward wearer with some gold
-
-```
-Script:    UD_Modifier_LootGold
-NameFull:  Gold loot
-NameAlias: LG
-Tags:      GOLD+
-```
-<details>
-<summary><b>Configuration</b></summary>
-
-```
-Parameters:
-    [0]     Int     (optional) Minimum value of coefficient A (absolute value)
-                    Default value: 0
-                    
-    [1]     Int     (optional) Maximum value of coefficient A (absolute value)
-                    Default value: Parameter [0]
-                        
-    [2]     Int     (optional) Minimum value of coefficient B (proportional to level)
-                    Default value: 0
-                        
-    [3]     Int     (optional) Maximum value of coefficient B (proportional to level)
-                    Default value: Parameter [2]
-    
-Example:
-    GoldVaue = A + B * <level>
-    where A and B are in ranges defined by parameters above
-    100             = Actor will get 100 gold
-    100,500         = Actor will get gold in range (100; 500)
-    100,500,10,50   = Actor with lvl 10 will get gold in range (100; 500) + 10 * (10; 50) or (200; 1000)
-    100,500,10      = Actor with lvl 5 will get gold in range (100; 500) + 5 * (10; 10) or (150; 550)
-```
-</details>
-
-### Loot Item
-
-Upon release from the device, the actor will receive items as a reward
-
-```
-Script:     UD_Modifier_LootItem
-NameFull:   Loot Item
-NameAlias:  LI
-Tags:       ITEM+
-```
-<details>
-  <summary><b>Configuration</b></summary>
-  
-```
-Parameters:
-    [0]     Int     (optional) Number of items from Form1 to award
-                    Default value: 1
-                    
-    [1]     Int     (optional) Number of items from Form2 to award
-                    Default value: 1
-                        
-    [2]     Int     (optional) Number of items from Form3 to award
-                    Default value: 1
-                    
-    [3]     Int     (optional) Number of items from Form4 to award
-                    Default value: 1
-
-Form arguments:
-    Form1           Item the actor will receive
-    Form2           Item the actor will receive
-    Form3           Item the actor will receive
-    Form4           Item the actor will receive
-        
-Example:
-    1               Reward actor with 1x Form1,Form2,Form3 (if filled)
-    1,2,3           Reward actor with 1x Form1, 2x Form2, 3x Form3 (if filled)
-```
-</details>
-
-### Midas
-
-Device generates small amount of gold every hour
-
-```
-Script:     UD_Modifier_Midas
-NameFull:   Midas
-NameAlias:  MDS
-Tags:       GOLD+
-```
-<details>
-  <summary><b>Configuration</b></summary>
-  
-```
-Parameters:
-    [0]     Int     (optional) Minimum value of coefficient A (absolute value)
-                    Default value: 0
-                        
-    [1]     Int     (optional) Maximum value of coefficient A (absolute value)
-                    Default value: Parameter [0]
-                        
-    [2]     Int     (optional) Minimum value of coefficient B (proportional to level)
-                    Default value: 0
-                        
-    [3]     Int     (optional) Maximum value of coefficient B (proportional to level)
-                    Default value: Parameter [2]
-    
-Example:
-    GoldVaue = A + B * <level>
-    where A and B are in ranges defined by parameters above
-```
-</details>
-
-<details>
-  <summary><b>Patcher preset #1</b></summary>
-
-```
-    Preset Name:     General
-    Preffered:       
-    Forbidden:       
-
-Modifier configuration
-    DataStr_Easy:    10,100,1,10
-    DataStr_Ground:  5,25,2,4
-    DataStr_Hard:    1,10,1,2
-
-    DataForm1:       
-    DataForm2:       
-    DataForm3:       
-    DataForm4:       
-    DataForm5:       
-
-Applied to
-    Player:          True
-    NPC:             True
-    
-Probability
-    Base:            20
-    IsNormalized:    True
-    
-    Severity:        0.0
-    Dispersion:      0.3
-    
-Conflicts:
-    Device tags:     GOLD+ GOLD- ITEM+ ITEM-
-    Global tags:     
-```
-</details>
-
-### Orgasm Manifest
-
-Every time wearer orgasms, there is chance that another device will manifest
-
-```
-Script:     UD_Modifier_OMA
-NameFull:   Orgasm Manifest
-NameAlias:  OMA
-Tags:       MAN
-```
-<details>
-  <summary><b>Configuration</b></summary>
-  
-```
-Parameters:
-    [0]     Int     Chance to summon and lock random device (see UDCustomDeviceMain::ManifestDevices) on the wearer after orgasm.
-                    
-    [1]     Int     (optional) Number of devices to summon
-                    Default value: 1
-```
-</details>
-
-### Regeneration
-
-Device slowly repairs itself
-
-```
-Script:     UD_Modifier_Regen
-NameFull:   Regeneration
-NameAlias:  REG
-Tags:       REG
-```
-<details>
-  <summary><b>Configuration</b></summary>
-  
-```
-Parameters:
-    [0]     Float   Regeneration ability per game day
-```
-</details>
-
 ### Sentient
 
 Device is sentient, and can activate other devices when in danger
@@ -586,73 +427,19 @@ Conflicts:
 ```
 </details>
 
-### Sentient
+## Triggers
 
-Device is sentient, and can activate other devices when in danger
-
-```
-Script:     UD_Modifier_Sentient
-NameFull:   Sentient
-NameAlias:  SNT
-Tags:       SNT
-```
-<details>
-  <summary><b>Configuration</b></summary>
-  
-```
-Parameters:
-    [0]     Int     How sentient is this device (0 - 100)
-                    Default value: 0
-```
-</details>
-
-<details>
-  <summary><b>Patcher preset #1</b></summary>
-
-```
-    Preset Name:     General
-    Preffered:       
-    Forbidden:       
-
-Modifier configuration
-    DataStr_Easy:    5
-    DataStr_Ground:  20
-    DataStr_Hard:    50
-
-    DataForm1:       
-    DataForm2:       
-    DataForm3:       
-    DataForm4:       
-    DataForm5:       
-
-Applied to
-    Player:          True
-    NPC:             True
-    
-Probability
-    Base:            10
-    IsNormalized:    False
-    
-    Severity:        0.0
-    Dispersion:      0.3
-    
-Conflicts:
-    Device tags:     SNT
-    Global tags:     
-```
-</details>
-
-## Combo Modifiers
-
-### Triggers
-
-#### UD_ModTrigger_CombatEvent
-
-```
-NameFull: On Combat Event
+### UD_ModTrigger_CombatEvent
 
 It triggers on combat event
 
+```
+NameFull: On Combat Event
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
 Parameters (DataStr):
     [0]     String  Combat event to trigger (one or several literals separated by space)
                         WS - Weapon Swing
@@ -670,14 +457,19 @@ Parameters (DataStr):
     [1]     Float   Base probability to trigger on event (in %)
                     Default value: 100.0%
 ```
+</details>
 
-#### UD_ModTrigger_Condition
+### UD_ModTrigger_Condition
+
+It triggers when the condition of the device is worsened.
 
 ```    
 NameFull: On Condition Loss
+```
 
-It triggers with a given chance when the condition of the device is worsened
-    
+<details><summary><b>Configuration</b></summary>
+
+```
 Parameters (DataStr):
     [0]     Int     (optional) Triggers when the condition of a device falls below given threshold
                         0 - "Excellent"
@@ -703,14 +495,20 @@ Example:
                     normal  -> 2*10 = 20% probability
                     bad     -> 3*10 = 30% probability
 ```
+</details>
 
-#### UD_ModTrigger_DeviceEvent
+
+### UD_ModTrigger_DeviceEvent
+
+It triggers on device event(s): DeviceLocked, DeviceUnlocked or DeviceBroken.
 
 ```
 NameFull: On Device Event
+```
 
-It triggers on device event
+<details><summary><b>Configuration</b></summary>
 
+```
 Parameters (DataStr):
     [0]     String  Device event to trigger (one or several separated by space)
                         DL - DeviceLocked
@@ -720,14 +518,20 @@ Parameters (DataStr):
     [1]     Float   Base probability to trigger on event (in %)
                     Default value: 100.0%
 ```
+</details>
 
-#### UD_ModTrigger_Kill
+
+### UD_ModTrigger_Kill
+
+It triggers on kill. This trigger has a special behavior for the player's party. Since kill events by the player or his/her companions cannot be distinguished, these events activate triggers for all party members.
 
 ```
 NameFull: On Kill
+```
 
-Triggers on kill
- 
+<details><summary><b>Configuration</b></summary>
+
+``` 
 Parameters (DataStr):                            
     [0]     Int     (optional) Minimum number of kills to trigger
                     Default value: 0
@@ -743,14 +547,20 @@ Parameters (DataStr):
                         
     [4]     Float   (script) Number of consecutive kills so far
 ```
+</details>
 
-#### UD_ModTrigger_Orgasm
+
+### UD_ModTrigger_Orgasm
+
+It triggers with a given chance after actor's orgasm
 
 ```
 NameFull: On Orgasm
-    
-It triggers with a given chance after actor's orgasm
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Parameters (DataStr):
     [0]     Int     (optional) Minimum number of orgasms to trigger
                     Default value: 0
@@ -766,14 +576,20 @@ Parameters (DataStr):
                         
     [4]     Float   (script) Number of consecutive orgasms so far
 ```
+</details>
 
-#### UD_ModTrigger_PsMage
+
+### UD_ModTrigger_PsMage
+
+It triggers from mage play style: using spells, progressing in specific skills.
 
 ```
-NameFull: On Combat Event
+NameFull: On Mage Play Style
+```
 
-It triggers from mage play style
-    
+<details><summary><b>Configuration</b></summary>
+
+```   
 Parameters:
     [0]     Float       (optional) Probability to trigger on spell use
                         Default value: 0.0%
@@ -784,14 +600,20 @@ Parameters:
     [2]     Float       (optional) ???
                         Default value: 0.0%
 ```
+</details>
 
-#### UD_ModTrigger_PsThief
+
+### UD_ModTrigger_PsThief
+
+It triggers from thief play style: using bows, progressing in specific skills, using lockpicks.
 
 ```
-NameFull: On Combat Event
+NameFull: On Thief Play Style
+```
 
-It triggers from thief play style
+<details><summary><b>Configuration</b></summary>
 
+```
 Parameters:
     [0]     Float       (optional) Probability to trigger on bow use
                         Default value: 0.0%
@@ -802,14 +624,20 @@ Parameters:
     [2]     Float       (optional) Probability to trigger on lockpicking
                         Default value: 0.0%
 ```
+</details>
 
-#### UD_ModTrigger_PsWarrior
+
+### UD_ModTrigger_PsWarrior
+
+It triggers from warrior play style: using melee weapon, progressing in specific skills, taking physical damage.
 
 ```   
-NameFull: On Combat Event
+NameFull: On Warrior Play Style
+```
 
-It triggers from warrior play style
-    
+<details><summary><b>Configuration</b></summary>
+
+```   
 Parameters:
     [0]     Float       (optional) Probability to trigger on weapon use
                         Default value: 0.0%
@@ -820,14 +648,20 @@ Parameters:
     [2]     Float       (optional) Probability to trigger on melee hit taken
                         Default value: 0.0%
 ```
+</details>
 
-#### UD_ModTrigger_Sleep
+
+### UD_ModTrigger_Sleep
+
+It triggers with a given chance after sleep.
 
 ```
 NameFull: On Sleep
+```
 
-It triggers with a given chance after player sleeps
-   
+<details><summary><b>Configuration</b></summary>
+
+```  
 Parameters in DataStr:
     [0]     Int     (optional) Minimum sleep duration to trigger (in hours)
                     Default value: 0 hours
@@ -844,14 +678,20 @@ Parameters in DataStr:
     [4]     Int     (optional) Repeat
                     Default value: 0 (False)
 ```
+</details>
 
-#### UD_ModTrigger_SpellCast
+
+### UD_ModTrigger_SpellCast
+
+It triggers when actor casts a spell.
 
 ```
 NameFull: On Spell Cast
+```
 
-It triggers when actor cast a spell
+<details><summary><b>Configuration</b></summary>
 
+```
 Parameters in DataStr:
     [0]     Int     (optional) Minimum accumulated cost to trigger
                     Default value: 0
@@ -867,14 +707,20 @@ Parameters in DataStr:
                         
     [4]     Float   (script) Total mana spent so far
 ```
+</details>
 
-#### UD_ModTrigger_SpellHit
+
+### UD_ModTrigger_SpellHit
+
+It triggers when actor is hit with a spell.
 
 ```
 NameFull: On Spell Hit
+```
 
-It triggers when actor is hit with a spell
+<details><summary><b>Configuration</b></summary>
 
+```
 Parameters in DataStr:
     [0]     Int     (optional) Minimum accumulated damage to trigger
                     Default value: 0
@@ -890,36 +736,19 @@ Parameters in DataStr:
                         
     [4]     Float   (script) Total damage recieved so far
 ```
+</details>
 
-#### UD_ModTrigger_StatEvent
 
-```
-NameFull: On Statistics Change
+### UD_ModTrigger_StatEvent
 
-It triggers on the change of statistics value
-    
-Parameters (DataStr):
-    [0]     String  Stat event to trigger
-                        See https://ck.uesp.net/wiki/ListOfTrackedStats
-                        Not all of those stats are working
-                            
-    [1]     Int     (optional) Minimum accumulated stat value to trigger
-                    Default value: 0 (chance on every call)
-        
-    [2]     Float   (optional) Probability to trigger on event in %
-                    Default value: 100.0%
-                        
-    [3]     Int     (optional) Repeat
-                    Default value: 0 (False)
-                        
-    [4]     Int     (script) Accumulated delta so far
+It triggers on the change of statistics value.
 
-Example:
-    Locks Picked,10,,1      - Triggers on every 10th lock picked
-    Quests Completed,,10    - Triggers on completed quest with 10% probability
-```
+Full list of stats you can find there: https://ck.uesp.net/wiki/ListOfTrackedStats
+
+Not all of them are functional.
+
 <details>
-  <summary>List of stats</summary>
+  <summary>List of checked stats</summary>
 
 ```
     asStatName                          aiStatValue
@@ -957,13 +786,46 @@ Bunnies Slaughtered                     NOPE
 ```
 </details>
 
-#### UD_ModTrigger_TimeHour
+```
+NameFull: On Statistics Change
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```   
+Parameters (DataStr):
+    [0]     String  Stat event to trigger
+                        See https://ck.uesp.net/wiki/ListOfTrackedStats
+                        Not all of those stats are working
+                            
+    [1]     Int     (optional) Minimum accumulated stat value to trigger
+                    Default value: 0 (chance on every call)
+        
+    [2]     Float   (optional) Probability to trigger on event in %
+                    Default value: 100.0%
+                        
+    [3]     Int     (optional) Repeat
+                    Default value: 0 (False)
+                        
+    [4]     Int     (script) Accumulated delta so far
+
+Example:
+    Locks Picked,10,,1      - Triggers on every 10th lock picked
+    Quests Completed,,10    - Triggers on completed quest with 10% probability
+```
+</details>
+
+### UD_ModTrigger_TimeHour
+
+It triggers every hour with a given probability.
 
 ```
 NameFull: Hourly Trigger
+```
 
-It triggers every hour with a given probability
-    
+<details><summary><b>Configuration</b></summary>
+
+```    
 Parameters (DataStr):
     [0]     Float   (optional) Hours must pass before trigger
                     Default value: 0.0
@@ -979,12 +841,47 @@ Parameters (DataStr):
                         
     [4]     Float   (script) Hours passed since last trigger
 ```
-#### UD_ModTrigger_WeaponHit
+</details>
+
+### UD_ModTrigger_TimeSeconds
+
+It triggers every few seconds with a given probability.
+
+```
+NameFull: Fast Trigger
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```    
+Parameters (DataStr):
+    [0]     Float       (optional) Hours must pass before trigger
+                        Default value: 0.0
+
+    [1]     Float       (optional) Base probability to trigger (per in-game hour)
+                        Default value: 100.0%
+
+    [2]     Float       (optional) The final probability increases with each passed hour by X %
+                        Default value: 0.0%
+
+    [3]     Int         (optional) Repeat
+                        Default value: 1 (True)
+
+    [4]     Float       (script) Hours passed since last trigger
+```
+</details>
+
+### UD_ModTrigger_WeaponHit
+
+It triggers when actor is hit with a weapon.
+
 ```
 NameFull: On Weapon Hit
+```
 
-It triggers when actor is hit with a weapon
+<details><summary><b>Configuration</b></summary>
 
+```
 Parameters in DataStr:
     [0]     Int     (optional) Minimum accumulated damage to trigger
                     Default value: 0
@@ -1000,6 +897,7 @@ Parameters in DataStr:
                     
     [4]     Float   (script) Total damage recieved so far
 ```
+</details>
 
 ### Outcomes
 
@@ -1007,7 +905,11 @@ Parameters in DataStr:
 
 ```
 NameFull: Activate
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Activates devices
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1032,12 +934,18 @@ Example:
     5,F,R       Five devices will be activated. First the matching devices will be selected from the list in Form4, and 
                 then the remaining number will be selected randomly from the list in Form5.
 ```
+</details>
+
 
 #### UD_ModOutcome_AddGold
 
 ```
 NameFull: Add Gold
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Summons gold (or any other currency)
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1060,12 +968,18 @@ Example:
     GoldVaue = A + B * <level>
     where A and B are in ranges defined by parameters above
 ```
+</details>
+
 
 #### UD_ModOutcome_AddItem
 
 ```
 NameFull: Add Item
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Summons items
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1082,12 +996,18 @@ Form arguments:
     Form4           Single item to add or FormList with items.
     Form5           Single item to add or FormList with items.
 ```
+</details>
+
 
 #### UD_ModOutcome_CastSpell
 
 ```
 NameFull: Cast Spell
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Casts a spell
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1097,12 +1017,18 @@ Form arguments:
     Form3 - Spell to cast or FormLists with spells
     Form4 - Spell to cast or FormLists with spells
 ```
+</details>
+
 
 #### UD_ModOutcome_EquipDevice
 
 ```
 NameFull: Equip Device
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Summons and equips more devices
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1126,12 +1052,18 @@ Example:
     5,F,R       Five devices ill be summoned. First the matching devices will be selected from the list in Form4, and 
                 then the remaining number will be selected randomly from the list in Form5.
 ```
+</details>
+
 
 #### UD_ModOutcome_Evolution
 
 ```
 NameFull: Evolution
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Device evolves
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1142,12 +1074,18 @@ Form arguments:
     Form5 - Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
 In case more then one FormX is filled, random one will be choosen
 ```
+</details>
+
 
 #### UD_ModOutcome_Quest
 
 ```
 Starts quest and/or sets stage
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 NameFull: Quest
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1158,12 +1096,18 @@ Form arguments:
     Form4           Quest to start or FormList with quests
     Form5           Quest to start or FormList with quests
 ```
+</details>
+
 
 #### UD_ModOutcome_RemoveDevice
 
 ```
 NameFull: Remove Device
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Removes device(s)
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1182,12 +1126,18 @@ Form arguments:
     Form4                      Single device keyword to remove or FormList with keywords.
     Form5                      Single device keyword to remove or FormList with keywords.
 ```
+</details>
+
 
 #### UD_ModOutcome_RestoreDurability
 
 ```
 NameFull: Restore Durability
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Restores durability of the device(s)
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1209,12 +1159,18 @@ Parameters in DataStr (indices relative to DataStrOffset property):
 Form arguments:
     Form4           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
 ```
+</details>
+
 
 #### UD_ModOutcome_Scene
 
 ```
 NameFull: Scene
+```
 
+<details><summary><b>Configuration</b></summary>
+
+```
 Plays scene
 
 Parameters in DataStr (indices relative to DataStrOffset property):
@@ -1225,6 +1181,8 @@ Form arguments:
     Form4           Scene to play or FormList with scenes
     Form5           Scene to play or FormList with scenes
 ```
+</details>
+
 
 ## Combo Modifiers Presets
 
@@ -1240,6 +1198,8 @@ Your devices may be activated after sleep
 Trigger:    UD_ModTrigger_Sleep                 It triggers with a given chance after player sleeps
 Outcome:    UD_ModOutcome_ActivateDevice        Activates devices
 ```
+</details>
+
 
 #### Modifier_AG
 
