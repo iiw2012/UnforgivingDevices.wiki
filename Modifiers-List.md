@@ -1237,34 +1237,62 @@ Example:
 ```
 </details>
 
+### Evolution
 
-### UD_ModOutcome_EquipDevice
+Turns the device into another.
 
 ```
-NameFull: Equip Device
+String:     UD_ModOutcome_Evolution
+NameFull:   Evolution
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-Summons and equips more devices
-
 Parameters in DataStr (indices relative to DataStrOffset property):
-    [+0]    Int     (optional) Number of devices
-                    Default value: 1
-                    
-    [+1]    String  (optional) Selection method (in general or for the devices in list akForm3)
-                        FIRST or F      - first suitable device from the list (akForm3, akForm4 concatenated together)
-                        RANDOM or R     - random device from the list (akForm3, akForm4 concatenated together)
-                    Default value: R
-                    
-    [+2]    String  (optional) Selection method for the devices in list akForm4
+    None
 
 Form arguments:
-    Form4           Single device to manifest or FormList with devices.
-    Form5           Single device to manifest or FormList with devices.
+    Form4               Device in to which will current device evolve. In case formlist provided, random device from it will be used.
+
+    Form5               Device in to which will current device evolve. In case formlist provided, random device from it will be used.
 
 Example:
+        
+```
+</details>
+
+### Lock Device
+
+Locks more devices on the wearer.
+
+```
+Script:     UD_ModOutcome_LockDevice
+NameFull:   Lock Device
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
+Parameters in DataStr (indices relative to DataStrOffset property):
+    [+0]    Int         (optional) Number of devices
+                        Default value: 1
+                    
+    [+1]    String      (optional) Selection method (in general or for the devices in list akForm4)
+                            LIB or L        - random device selected by function UDCDmain::ManifestDevices()
+                            FIRST or F      - first suitable device from the list
+                            RANDOM or R     - random device from the list
+                        Default value: L
+                    
+    [+2]    String      (optional) Selection method for the devices in list akForm5
+
+Form arguments:
+    Form4               Single device to manifest or FormList with devices.
+    
+    Form5               Single device to manifest or FormList with devices.
+
+Example:
+    1,L         Method UDCDmain::ManifestDevices will be called with given number of devices to lock
     1,FIRST     One device will be summoned. The first suitable device from the list in Form4 will be selected, 
                 starting from the top one.
     5,F,R       Five devices ill be summoned. First the matching devices will be selected from the list in Form4, and 
@@ -1272,101 +1300,78 @@ Example:
 ```
 </details>
 
+### Quest
 
-### UD_ModOutcome_Evolution
-
-```
-NameFull: Evolution
-```
-
-<details><summary><b>Configuration</b></summary>
-
-```
-Device evolves
-
-Parameters in DataStr (indices relative to DataStrOffset property):
-    None
-
-Form arguments:
-    Form4 - Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
-    Form5 - Device in to which will current device evolve. In case this is formlist, random device from formlist will be used.
-In case more then one FormX is filled, random one will be choosen
-```
-</details>
-
-
-### UD_ModOutcome_Quest
-
-```
 Starts quest and/or sets stage
+
+```
+Script:     UD_ModOutcome_Quest
+NameFull:   Quest
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-NameFull: Quest
-
 Parameters in DataStr (indices relative to DataStrOffset property):
-    [+0]    Int     Stage to set 
-                    Default value: -1 (Ignore)
+    [+0]    Int         Stage to set 
+                        Default value: -1 (Ignore)
 
 Form arguments:
-    Form4           Quest to start or FormList with quests
-    Form5           Quest to start or FormList with quests
+    Form4               Quest to start or FormList with quests
+    
+    Form5               Quest to start or FormList with quests
 ```
 </details>
 
+### Remove Item
 
-### UD_ModOutcome_RemoveDevice
+Removes specified item(s) from the wearer's inventory
 
 ```
-NameFull: Remove Device
+Script:     UD_ModOutcome_RemoveItem
+NameFull:   Remove Item
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-Removes device(s)
-
 Parameters in DataStr (indices relative to DataStrOffset property):
-    [+0]    Int     (optional) Number of positions (devices with suitable keywords) to remove
-                    Default value: 1
+    [+0]    Int         (optional) Minimum number of items
+                        Default value: 1
                     
-    [+1]    String  (optional) Selection method (in general or for the keyword in list akForm3)
-                        SELF or S       - removes self
-                        FIRST or F      - first suitable keyword from the list (akForm3, akForm4 concatenated together)
-                        RANDOM or R     - random keyword from the list (akForm3, akForm4 concatenated together)
-                    Default value: SELF
-                    
-    [+2]    String  (optional) Selection method for the keywords in list akForm4
+    [+1]    Int         (optional) Maximum number of items
+                        Default value: [+0]
 
 Form arguments:
-    Form4                      Single device keyword to remove or FormList with keywords.
-    Form5                      Single device keyword to remove or FormList with keywords.
+    Form4               Single item to remove or FormList with items.
+
+    Form5               Single item to remove or FormList with items.
+
+Example:
 ```
 </details>
 
+### Restore Durability
 
-### UD_ModOutcome_RestoreDurability
-
-```
-NameFull: Restore Durability
-```
-
-<details><summary><b>Configuration</b></summary>
-
-```
 Restores durability of the device(s)
 
+```
+Script:     UD_ModOutcome_RestoreDurability
+NameFull:   Restore Durability
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
 Parameters in DataStr (indices relative to DataStrOffset property):
     [+0]    Int     (optional) Number of positions (devices with suitable keywords) to regenerate
                     Default value: 1
                     
-    [+1]    String  (optional) Selection method (in general or for the keyword in list akForm3)
+    [+1]    String  (optional) Selection method (in general or for the keyword in list akForm4)
                         SELF or S       - regains its own durability
                         ALL or A        - restores the durability of all devices
-                        FIRST or F      - first suitable keyword from the list (akForm3, akForm4 concatenated together)
-                        RANDOM or R     - random keyword from the list (akForm3, akForm4 concatenated together)
+                        FIRST or F      - first suitable keyword from the list (akForm4, akForm5 concatenated together)
+                        RANDOM or R     - random keyword from the list (akForm4, akForm5 concatenated together)
                     Default value: SELF
                     
     [+2]    Float   Minimum restored durability in %
@@ -1376,31 +1381,68 @@ Parameters in DataStr (indices relative to DataStrOffset property):
 
 Form arguments:
     Form4           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
+    Form5           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
+
+Example:
 ```
 </details>
 
 
-### UD_ModOutcome_Scene
+### Scene
+
+Plays specified scene
 
 ```
-NameFull: Scene
+Script:     UD_ModOutcome_Scene
+NameFull:   Scene
 ```
 
 <details><summary><b>Configuration</b></summary>
 
 ```
-Plays scene
-
 Parameters in DataStr (indices relative to DataStrOffset property):
     [+0]    Int     Force 
                     Default value: 0 (False)
 
 Form arguments:
     Form4           Scene to play or FormList with scenes
+    
     Form5           Scene to play or FormList with scenes
 ```
 </details>
 
+### Unlock Device
+
+Unlocks specified device(s)
+
+```
+Script:     UD_ModOutcome_UnlockDevice
+NameFull:   Unlock Device
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
+Parameters in DataStr (indices relative to DataStrOffset property):
+    [+0]    Int         (optional) Number of positions (devices with suitable keywords) to remove
+                        Default value: 1
+                    
+    [+1]    String      (optional) Selection method (in general or for the keyword in list akForm4)
+                            SELF or S       - removes self
+                            FIRST or F      - first suitable keyword from the list
+                            RANDOM or R     - random keyword from the list
+                        Default value: SELF
+                    
+    [+2]    String      (optional) Selection method for the keywords in list akForm5
+
+Form arguments:
+    Form4               Single device keyword to remove or FormList with keywords.
+    
+    Form5               Single device keyword to remove or FormList with keywords.
+
+Example:
+```
+</details>
 
 ## Combo Modifiers Presets
 
