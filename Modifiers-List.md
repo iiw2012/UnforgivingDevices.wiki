@@ -16,7 +16,7 @@
 - **AI** - messes with NPC's AI
 - **GAME** - blocks minigame
 
-## Custom Modifiers
+## Custom Modifier Scripts
 
 This section describes modifiers with their own scripts.
 
@@ -430,7 +430,77 @@ Conflicts:
 ```
 </details>
 
-## Triggers
+## Combo Modifier Scripts
+
+Modifier scripts that are made up of blocks, such as Trigger + Outcome.
+
+### Generic Combo
+
+A template modifier that is made up of a trigger and an outcome. It can be customized and used directly on the device in esp without adding the modifier to the storage and/or creating a new script.
+
+```
+Script:     UD_Modifier_Combo
+NameFull:   Combo Generic
+NameAlias:  CMP1, CMP2, CMP3, CMP4, CMP5, CMN1, CMN2, CMN3, CMN4, CMN5
+Tags:       
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Parameters:
+    [0 .. 6]            Parameters for the trigger. See description of the selected trigger for details.
+    
+    [7 .. n]            Parameters for the outcome. See description of the selected outcome for details.
+
+Form arguments:
+    Form1               Not used! (Use ModTrigger instead)
+    Form2               Not used! (Use ModOutcome instead)
+    Form3               Parameter for the ModTrigger
+    Form4               Parameter for the ModOutcome
+    Form5               Parameter for the ModOutcome
+    
+Example:
+```
+</details>
+
+### Preset Combo
+
+If you need to add a new modifier to the repository that uses the existing Trigger and Outcome, you should use this script.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Combo Preset
+NameAlias:  
+Tags:       
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Properties:
+    ModTrigger          UD_ModTrigger       Trigger
+    
+    ModOutcome          UD_ModOutcome       Outcome
+    
+Parameters:
+    [0 .. 6]            Parameters for the trigger. See description of the selected trigger for details.
+    
+    [7 .. n]            Parameters for the outcome. See description of the selected outcome for details.
+
+Form arguments:
+    Form1               Not used! (Use ModTrigger property instead)
+    Form2               Not used! (Use ModOutcome property instead)
+    Form3               Parameter for the ModTrigger
+    Form4               Parameter for the ModOutcome
+    Form5               Parameter for the ModOutcome
+    
+Example:
+```
+</details>
+
+
+## Trigger Scripts
 
 Triggers used in compound modifiers.
 
@@ -1024,7 +1094,7 @@ Parameters in DataStr:
 ```
 </details>
 
-## Outcomes
+## Outcome Scripts
 
 Outcomes used in compound modifiers.
 
@@ -1444,7 +1514,10 @@ Example:
 ```
 </details>
 
-## Combo Modifiers Presets
+## Defined Modifiers
+
+
+
 
 #### Modifier_WUS
 
