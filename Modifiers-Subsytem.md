@@ -92,45 +92,64 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#custom-mod
 
 Combo modifiers (CMs) are a subclass of modifiers that consist of a trigger script (hereafter just Trigger) and an outcome script (hereafter just Outcome) that are selected from predefined lists and can be used in any combination. CM forwards incoming events to the Trigger, and when it responds (returns true), the Outcome procedure is executed.
 
-Base class for the CM is implemented in the file:
+Base abstract class for the CM is implemented in the file:
 ```papyrus
 ScriptName UD_Modifier_Combo extends UD_Modifier
 ```
 Like any other modifier CM uses the configuration stored in the device properties, but with certain caveats:
-- The arguments in `DataStr` are shared between the Trigger and the Outcome. Indexes 0..6 are used in the Trigger, and all subsequent indexes are used in the Outcome. It is potentially possible to pass information between the Trigger and the Outcome using these arguments, but this is not used anywhere right now.
-- `DataForm1` - stores the trigger script.
-- `DataForm2` - stores the outcome script.
-- `DataForm3` - passed to the Trigger.
-- `DataForm4` - passed to the Outcome.
-- `DataForm5` - passed to the Outcome.
+- The parameters in `DataStr` are shared between the Trigger and the Outcome. Indexes 0..6 are used in the Trigger, and all subsequent indexes are used in the Outcome. It is potentially possible to pass information between the Trigger and the Outcome using these parameters, but this is not used anywhere right now.
+- `DataForm1` - passed to the Trigger.
+- `DataForm2` - passed to the Outcome.
+- `DataForm3` - passed to the Outcome.
 
-As an example, consider the following configuration of property values on a device. 
+Two implementations of the combined modifier are available based on this script:
+1. Preset (`UD_Modifier_ComboPreset`) - a modifier with pre-determined Triggers and Outcome. It must be bound to an alias in the modifier storage.
+2. Generic (`UD_Modifier_ComboGeneric`) - allows to construct modifiers directly on the device without adding new aliases. Template aliases defined in `UD_ModifierSlotsGeneric_Quest` are used for this purpose.
+
+### Preset Combo Modifiers
+
+Modifiers based on `UD_Modifier_ComboPreset` with pre-determined Triggers and Outcome.
+
+#### Implementation
 ```papyrus
-UD_ModifiersRef[0]        = <UD_Modifier_Combo>             ; alias with generic combo modifier script on it 
-UD_ModifiersDataStr[0]    = "DU,50.0,,,,,,1,3,0"            ; 0..6 arguments for the Trigger, all of the following arguments for the Outcome
-UD_ModifiersDataForm1[0]  = <UD_ModTrigger_DeviceEvent>     ; MiscForm with attached trigger script
-UD_ModifiersDataForm2[0]  = <UD_ModOutcome_AddItem>         ; MiscForm with attached outcome script
-UD_ModifiersDataForm3[0]  = None                            ; is passed to the Trigger
-UD_ModifiersDataForm4[0]  = <Lockpick>                      ; is passed to the Outcome
-UD_ModifiersDataForm5[0]  = None                            ; is passed to the Outcome
+ScriptName UD_Modifier_ComboPreset extends UD_Modifier_Combo
+
+UD_ModTrigger Property ModTrigger Auto
+UD_ModOutcome Property ModOutcome Auto
+<...>
 ```
-The `UD_ModTrigger_DeviceEvent` trigger reacts to manipulation of its own device and the first 7 arguments from the `DataStr` (`DU,50.0,,,,,`) along with `DataForm3` are passed to it. This causes the trigger to activate on the `DeviceUnlock` event with a 50% probability. The procedure from the outcome script will then be called with the remaining arguments from DataStr (`1,3,0`) and `DataForm4`, `DataForm5`. The given values for the Outcome will have the following effect: 1-3 lockpicks will be added to the player's inventory.
+#### List of combo modifiers presets
+
+See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#combo-modifiers-presets
+
+#### Usage
+1. Add new quest alias on Modifier Storage Quest.
+2. Attach `UD_Modifier_ComboPreset` quest to the created alias.
+3. Fill properties `ModTrigger` and `ModOutcome` with appropriate values.
+4. Use the created modifier in devices with configuration according to the trigger and outcome descriptions.
 
 ### Generic Combo Modifiers
 
-The example above showed one way in which CM can be used. When a template combo-modifier is added to the device, and then filled with the desired trigger, outcome and configuration for them. There are several such templates made for this use case, which lie in the `UD_ModifierSlotsCMB_Quest` storage. `CMN1 .. CMN5` for the modifiers with the negative effects and `CMP1 .. CMP5` for the modifiers with the positive effects.
+Modifiers based on `UD_Modifier_ComboGeneric` with Triggers and Outcome that defined on device in `DataForm4` and `DataForm5` form arguments. Template aliases defined in `UD_ModifierSlotsGeneric_Quest` are used for `UD_ModifiersRef[]` items.
 
-This approach allows you to quickly create modifiers of any degree of insanity, but it also has its limitations:
- - It is impossible to predict and prevent conflicts between modifiers.
- - You have to settle for a generic name and description.
- - They can't be used with the Patcher (at least not in any reasonable way).
+Below is an example of the definition of such a modifier.
+```papyrus
+UD_ModifiersRef[0]        = <UD_Modifier_ComboGeneric>      ; alias with generic combo modifier script on it 
+UD_ModifiersDataStr[0]    = "DU,50.0,,,,,,1,3,0"            ; 0..6 parameters for the Trigger, all of the following parameters for the Outcome
+UD_ModifiersDataForm1[0]  = None                            ; is passed to the Trigger
+UD_ModifiersDataForm2[0]  = <Lockpick>                      ; is passed to the Outcome
+UD_ModifiersDataForm3[0]  = None                            ; is passed to the Outcome
+UD_ModifiersDataForm4[0]  = <UD_ModTrigger_DeviceEvent>     ; MiscForm with attached trigger script
+UD_ModifiersDataForm5[0]  = <UD_ModOutcome_AddItem>         ; MiscForm with attached outcome script
+```
+The `UD_ModTrigger_DeviceEvent` trigger reacts to manipulation of its own device and the first 7 parameters from the `DataStr` (`DU,50.0,,,,,`) along with `DataForm1` are passed to it. This causes the trigger to activate on the `DeviceUnlock` event with a 50% probability. The outcome script will then be called with the remaining arguments from DataStr (`1,3,0`) and `DataForm2`, `DataForm3`. And 1-3 lockpicks will be added to the player's inventory.
 
 #### Usage
 1. Add one of the generic combo modifiers to the device (`CMN1..5` or `CMP1..5` from quest `UD_ModifierSlotsCMB_Quest`)
 2. Complete the configuration similar to the example above, namely:
-    1. DataFrom1 - Trigger.
-    2. DataForm2 - Outcome.
     3. Other properties fill according to the description of the trigger and outcome.
+    1. DataFrom4 - Trigger.
+    2. DataForm5 - Outcome.
 
 ### Triggers
 
@@ -162,28 +181,6 @@ Every Outcome should be placed on unique MiscObject in esp.
 #### List of Outcomes
 
 See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#outcomes
-
-### Presets for combo modifiers
-
-Another way to use CM is to create presets: separate aliases with pre-defined Trigger and Outcome. These presets do not require custom scripts, but allow you to use it as a regular modifier: set names and descriptions and assign with the Patcher.
-
-#### Implementation
-```papyrus
-ScriptName UD_Modifier_ComboPreset extends UD_Modifier_Combo
-
-UD_ModTrigger Property ModTrigger Auto
-UD_ModOutcome Property ModOutcome Auto
-<...>
-```
-#### List of combo modifiers presets
-
-See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#combo-modifiers-presets
-
-#### Usage
-1. Add new quest alias on Modifier Storage Quest.
-2. Attach `UD_Modifier_ComboPreset` quest to the created alias.
-3. Fill properties `ModTrigger` and `ModOutcome` with appropriate values.
-4. Use the created modifier in devices with configuration according to the trigger and outcome descriptions.
 
 ## Patcher and modifiers
 
