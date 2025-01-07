@@ -12,9 +12,9 @@
 - **UNQ** - unique and exclusive modifier;
 - **MAN** - manifests additional devices;
 - **ESC** - provides an alternative way to escape device;
-- **HARD** - has hardcore effects that can lead to almost hopeless situations
-- **AI** - messes with NPC's AI
-- **GAME** - blocks minigame
+- **HARD** - has hardcore effects that can lead to almost hopeless situations;
+- **AI** - messes with NPC's AI;
+- **GAME** - controls minigame;
 
 ## Custom Modifier Scripts
 
@@ -374,6 +374,314 @@ Conflicts:
 ```
 </details>
 
+### Regeneration over time
+
+This device regains its durability over time
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Regeneration over time
+NameAlias:  TREG
+Storage:    UD_ModifierSlots_Quest
+Tags:       REG
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_RestoreDurability
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,50,,,,,,1,S,3,5
+    DataStr_Ground:  0,100,,,,,,1,S,5,15
+    DataStr_Hard:    0,100,,,,,,1,S,15,30
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            15
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #2</b></summary>
+
+```
+    Preset Name:     Ebony Devices
+    Preffered:       ArmorMaterialEbony
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,50,,,,,,1,S,5,15
+    DataStr_Ground:  0,100,,,,,,1,S,10,30
+    DataStr_Hard:    0,100,,,,,,1,S,30,50
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     
+```
+</details>
+
+### Regeneration on orgasm
+
+This device regains its durability after wearer orgasm
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Regeneration on orgasm
+NameAlias:  OREG
+Storage:    UD_ModifierSlots_Quest
+Tags:       REG
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_Orgasm
+Outcome:        UD_ModOutcome_RestoreDurability
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,50,,,,,,1,S,5,10
+    DataStr_Ground:  0,100,,,,,,1,S,10,20
+    DataStr_Hard:    0,100,,,,,,1,S,20,50
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            15
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #2</b></summary>
+
+```
+    Preset Name:     Plugs
+    Preffered:       zad_DeviousPlug
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,50,,,,,,1,S,10,20
+    DataStr_Ground:  0,100,,,,,,1,S,20,40
+    DataStr_Hard:    0,100,,,,,,1,S,30,70
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     
+```
+</details>
+
+### Rewarding with gold
+
+Escaping the device will rewards its wearer with gold
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Rewarding with gold
+NameAlias:  AG
+Storage:    UD_ModifierSlots_Quest
+Tags:       GOLD+
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_DeviceEvent
+Outcome:        UD_ModOutcome_AddGold
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    DU,100.0,,,,,,50,100,5,10
+    DataStr_Ground:  DU,100.0,,,,,,5,25,1,5
+    DataStr_Hard:    DU,50.0,,,,,,0,20,0,2
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            50
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     GOLD+ GOLD- ITEM+ ITEM-
+    Global tags:     
+```
+</details>
+
+### Rewarding with items
+
+Escaping the device will rewards its wearer with items
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Rewarding with items
+NameAlias:  AIT
+Storage:    UD_ModifierSlots_Quest
+Tags:       ITEM+
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_DeviceEvent
+Outcome:        UD_ModOutcome_AddItem
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    DU,99.0,,,,,,2
+    DataStr_Ground:  DU,50.0,,,,,,1
+    DataStr_Hard:    DU,20.0,,,,,,1
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_AIT_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            25
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     ITEM+ ITEM-
+    Global tags:     
+```
+</details>
+
 ### Sentient
 
 Device is sentient, and can activate other devices when in danger
@@ -439,7 +747,7 @@ Modifier scripts that are made up of blocks, such as Trigger + Outcome.
 A template modifier that is made up of a trigger and an outcome. It can be customized and used directly on the device in esp without adding the modifier to the storage and/or creating a new script.
 
 ```
-Script:     UD_Modifier_Combo
+Script:     UD_Modifier_ComboGeneric
 NameFull:   Combo Generic
 NameAlias:  CMP1, CMP2, CMP3, CMP4, CMP5, CMN1, CMN2, CMN3, CMN4, CMN5
 Tags:       
@@ -454,11 +762,11 @@ Parameters:
     [7 .. n]            Parameters for the outcome. See description of the selected outcome for details.
 
 Form arguments:
-    Form1               Not used! (Use ModTrigger instead)
-    Form2               Not used! (Use ModOutcome instead)
-    Form3               Parameter for the ModTrigger
-    Form4               Parameter for the ModOutcome
-    Form5               Parameter for the ModOutcome
+    Form1               Parameter for the Trigger
+    Form2               Parameter for the Outcome
+    Form3               Parameter for the Outcome
+    Form4               Trigger (MiscItem form with UD_ModTrigger based script)
+    Form5               Outcome (MiscItem form with UD_ModOutcome based script)
     
 Example:
 ```
@@ -489,11 +797,11 @@ Parameters:
     [7 .. n]            Parameters for the outcome. See description of the selected outcome for details.
 
 Form arguments:
-    Form1               Not used! (Use ModTrigger property instead)
-    Form2               Not used! (Use ModOutcome property instead)
-    Form3               Parameter for the ModTrigger
-    Form4               Parameter for the ModOutcome
-    Form5               Parameter for the ModOutcome
+    Form1               Parameter for the Trigger
+    Form2               Parameter for the Outcome
+    Form3               Parameter for the Outcome
+    Form4               Not used! (Use ModTrigger property instead)
+    Form5               Not used! (Use ModOutcome property instead)
     
 Example:
 ```
