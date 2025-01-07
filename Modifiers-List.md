@@ -372,6 +372,255 @@ Conflicts:
 ```
 </details>
 
+### Manifest on orgasm
+
+Every time the wearer has an orgasm, a new device may appear
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Manifest on orgasm
+NameAlias:  OLD
+Storage:    UD_ModifierSlots_Quest
+Tags:       MAN
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_Orgasm
+Outcome:        UD_ModOutcome_LockDevice
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    2,5,5,0,,,,1,L
+    DataStr_Ground:  1,25,5,1,,,,1,L
+    DataStr_Hard:    1,50,10,1,,,,1,L
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     MAN
+    Global tags:     
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #2</b></summary>
+
+```
+    Preset Name:     Sex toys
+    Preffered:       zad_DeviousPlug, zad_DeviousPiercingsNipple, zad_DeviousPiercingsVaginal
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    2,5,5,0,,,,1,L
+    DataStr_Ground:  1,25,5,1,,,,1,L
+    DataStr_Hard:    1,50,10,1,,,,1,L
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     MAN
+    Global tags:     
+```
+</details>
+
+### Manifest over time
+
+While you're wearing this device, there's a chance it will summon another one
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Manifest over time
+NameAlias:  TLD
+Storage:    UD_ModifierSlots_Quest
+Tags:       MAN
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_LockDevice
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    2,5,5,0,,,,1,L
+    DataStr_Ground:  1,15,5,1,,,,1,L
+    DataStr_Hard:    1,30,10,1,,,,1,L
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     MAN
+    Global tags:     
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #2</b></summary>
+
+```
+    Preset Name:     Sex toys
+    Preffered:       zad_DeviousPlug, zad_DeviousPiercingsNipple, zad_DeviousPiercingsVaginal
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    2,5,5,0,,,,1,L
+    DataStr_Ground:  1,15,5,1,,,,1,L
+    DataStr_Hard:    1,30,10,1,,,,1,L
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     MAN
+    Global tags:     
+```
+</details>
+
+### Midas
+
+This device generates a small amount of gold every hour
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Midas
+NameAlias:  MDS
+Storage:    UD_ModifierSlots_Quest
+Tags:       GOLD+
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_AddGold
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,100,,,,,,10,100,1,10
+    DataStr_Ground:  0,100,,,,,,5,25,2,4
+    DataStr_Hard:    0,100,,,,,,1,10,1,2
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            25
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     GOLD+ GOLD- ITEM+ ITEM-
+    Global tags:     
+```
+</details>
+
 ### Regeneration over time
 
 This device regains its durability over time
@@ -732,6 +981,65 @@ Probability
     
 Conflicts:
     Device tags:     SNT
+    Global tags:     
+```
+</details>
+
+### Wake up surprise
+
+Your devices may be activated after sleep
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Wake up surprise
+NameAlias:  WUS
+Storage:    UD_ModifierSlots_Quest
+Tags:       ACT
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_AddGold
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    8,00.0,04.0,0,1,,,1,R
+    DataStr_Ground:  6,10.0,04.0,0,1,,,1,R
+    DataStr_Hard:    1,50.0,10.0,0,1,,,4,R
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_WUS_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            15
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     
     Global tags:     
 ```
 </details>
