@@ -16,9 +16,7 @@
 - **AI** - messes with NPC's AI;
 - **GAME** - controls minigame;
 
-## Custom Modifier Scripts
-
-This section describes modifiers with their own scripts.
+## Modifiers
 
 ### Armor
     
