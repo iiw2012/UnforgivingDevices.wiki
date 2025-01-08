@@ -15,6 +15,7 @@
 - **HARD** - has hardcore effects that can lead to almost hopeless situations;
 - **AI** - messes with NPC's AI;
 - **GAME** - controls minigame;
+- **SPELL** - casts spells;
 
 ## Modifiers
 
@@ -101,6 +102,124 @@ Conflicts:
 ```
 </details>
 
+### Casts spells on damage taken
+
+Casts a random spells when the wearer takes damage
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Casts spells on damage taken
+NameAlias:  DTS
+Storage:    UD_ModifierSlots_Quest
+Tags:       SPELL
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_WeaponHit
+Outcome:        UD_ModOutcome_CastSpell
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       zad_DeviousCorset zad_DeviousSuit zad_DeviousHarness zad_DeviousHobbleSkirt zad_DeviousHeavyBondage
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    100,5,0,1,,,,
+    DataStr_Ground:  100,15,0,1,,,,
+    DataStr_Hard:    0,25,1,1,,,,
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_DTS_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     SPELL
+    Global tags:     
+```
+</details>
+
+### Casts spells over time
+
+Casts a random spells over time
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Casts spells over time
+NameAlias:  THS
+Storage:    UD_ModifierSlots_Quest
+Tags:       SPELL
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_CastSpell
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    4,10,1,1,,,,
+    DataStr_Ground:  1,10,10,1,,,,
+    DataStr_Hard:    0,25,25,1,,,,
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_DTS_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            25.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     SPELL
+    Global tags:     
+```
+</details>
+
 ### Cheap Locks
 
 Devices locks can get randomely jammed over time or when wearer is attacked
@@ -170,7 +289,7 @@ This device is extremely comfortable. You almost don't want to take it off.
 Changes the priority at which NPC tries to remove it.
 
 **Work in propgress**
- - make some effect of the modifier for the player.
+ - make some positive effect for the wearer.
 
 ```
 Script:     UD_Modifier_Comfortable
@@ -224,6 +343,8 @@ Conflicts:
     Global tags:     
 ```
 </details>
+
+### Corrosion over time
 
 ### Demanding
 
@@ -313,6 +434,14 @@ Parameters:
     None
 ```
 </details>
+
+### Evolution on orgasm
+
+### Exploration
+
+### Enchantment
+
+### Get Drunk
 
 ### Loose
 
@@ -562,6 +691,10 @@ Conflicts:
 ```
 </details>
 
+### Mass regeneration on orgasm
+
+### Mass regeneration over time
+
 ### Midas
 
 This device generates a small amount of gold every hour
@@ -620,6 +753,18 @@ Conflicts:
     Global tags:     
 ```
 </details>
+
+### No escape
+
+### No killing
+
+### No lockpicking
+
+### No reading
+
+### No stealing
+
+### Poisonous
 
 ### Regeneration over time
 
@@ -984,6 +1129,12 @@ Conflicts:
     Global tags:     
 ```
 </details>
+
+### Silencer
+
+### Sweet roll thief
+
+### Temporary blocked
 
 ### Wake up surprise
 
