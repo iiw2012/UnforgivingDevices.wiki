@@ -134,9 +134,9 @@ Parameters:
     Forbidden:       
 
 Modifier configuration
-    DataStr_Easy:    100,5,0,1,,,,
-    DataStr_Ground:  100,15,0,1,,,,
-    DataStr_Hard:    0,25,1,1,,,,
+    DataStr_Easy:    100,5,0,0,1,,,
+    DataStr_Ground:  100,15,0,0,1,,,
+    DataStr_Hard:    0,25,1,0,1,,,
 
     DataForm1:       
     DataForm2:       UD_Modifier_DTS_Form2Vars
@@ -1650,19 +1650,27 @@ NameFull:   On Spell Cast
 
 ```
 Parameters in DataStr:
-    [0]     Int     (optional) Minimum accumulated cost to trigger
-                    Default value: 0
-        
-    [1]     Float   (optional) Base probability to trigger (in %)
-                    Default value: 100.0%
-        
-    [2]     Int     (optional) Probability to trigger is proportional to the spell cost
-                    Default value: 0.0%
-                        
-    [3]     Int     (optional) Repeat
-                    Default value: 0 (False)
-                        
-    [4]     Float   (script) Total mana spent so far
+    [0]     Int         (optional) Minimum accumulated cost to trigger
+                        Default value: 0
+
+    [1]     Float       (optional) Base probability to trigger (in %)
+                        Default value: 100.0%
+
+    [2]     Float       (optional) Probability to trigger is proportional to the spell cost
+                        Default value: 0.0%
+
+    [3]     Int         (optional) Probability to trigger that is proportional to the accumulated value (total mana spent)
+                        Default value: 0.0%
+
+    [4]     Int         (optional) Repeat
+                        Default value: 0 (False)
+
+    [5]     Float       (script) Total mana spent so far
+
+Example:
+    200,,,,,,           It will trigger once on the first cast after the wearer has spent a total of 200 mana.
+    0,50,,,1,,          It will trigger with a 50% probability on each spell cast.
+    0,10,1.0,0.1,1,,    It will trigger at each cast with a probability calculated by the formula: 10% + <spell mana cost> * 1.0% + <mana spent since the last trigger> * 0.1%.
 ```
 </details>
 
@@ -1680,19 +1688,27 @@ NameFull:   On Spell Hit
 
 ```
 Parameters in DataStr:
-    [0]     Int     (optional) Minimum accumulated damage to trigger
-                    Default value: 0
-      
-    [1]     Float   (optional) Base probability to trigger (in %)
-                    Default value: 100.0%
-        
-    [2]     Int     (optional) Probability to trigger is proportional to the spell damage
-                    Default value: 0.0%
-                        
-    [3]     Int     (optional) Repeat
-                    Default value: 0 (False)
-                        
-    [4]     Float   (script) Total damage recieved so far
+    [0]     Int         (optional) Minimum accumulated damage to trigger
+                        Default value: 0
+
+    [1]     Float       (optional) Base probability to trigger (in %)
+                        Default value: 100.0%
+
+    [2]     Int         (optional) Probability to trigger is proportional to the spell damage
+                        Default value: 0.0%
+
+    [3]     Int         (optional) Probability to trigger that is proportional to the accumulated value (total damage recieved)
+                        Default value: 0.0%
+
+    [4]     Int         (optional) Repeat
+                        Default value: 0 (False)
+
+    [5]     Float       (script) Total damage recieved so far
+
+Example:
+    200,,,,,,           It will trigger once on the first spell hit after the wearer has recieved a total of 200 spell dmg.
+    0,50,,,1,,          It will trigger with a 50% probability on each spell hit.
+    0,10,1.0,0.1,1,,    It will trigger at each hit with a probability calculated by the formula: 10% + <spell dmg> * 1.0% + <spell dmg recieved since the last trigger> * 0.1%.
 ```
 </details>
 
@@ -1843,19 +1859,27 @@ NameFull:   On Weapon Hit
 
 ```
 Parameters in DataStr:
-    [0]     Int     (optional) Minimum accumulated damage to trigger
-                    Default value: 0
-    
-    [1]     Float   (optional) Base probability to trigger (in %)
-                    Default value: 100.0%
-    
-    [2]     Int     (optional) Probability to trigger is proportional to the hit damage
-                    Default value: 0.0%
-                    
-    [3]     Int     (optional) Repeat
-                    Default value: 0 (False)
-                    
-    [4]     Float   (script) Total damage recieved so far
+    [0]     Int         (optional) Minimum accumulated damage to trigger
+                        Default value: 0
+
+    [1]     Float       (optional) Base probability to trigger (in %)
+                        Default value: 100.0%
+
+    [2]     Float       (optional) Probability to trigger is proportional to the hit damage
+                        Default value: 0.0%
+
+    [3]     Int         (optional) Probability to trigger that is proportional to the accumulated value (total damage recieved)
+                        Default value: 0.0%
+
+    [4]     Int         (optional) Repeat
+                        Default value: 0 (False)
+
+    [5]     Float       (script) Total damage recieved so far
+
+Example:
+    200,,,,,,           It will trigger once on the first hit after the wearer has recieved a total of 200 dmg.
+    0,50,,,1,,          It will trigger with a 50% probability on each hit.
+    0,10,1.0,0.1,1,,    It will trigger at each hit with a probability calculated by the formula: 10% + <dmg> * 1.0% + <dmg recieved since the last trigger> * 0.1%.
 ```
 </details>
 
