@@ -7,43 +7,38 @@ For example, a modifier can add gold to the inventory when the player removes th
 Modifiers have certain properties and restrictions that they follow:
  - Each device can have no more than one modifier of each type.
  - Modifiers can be set in the armor script in esp, and/or added by the patcher when the device first appears in the inventory.
- - Modifier parameters are set during its generation and are not changed afterwards.
  - Modifier parameters are stored individually for each device.
+ - Modifier parameters for the device are set during its creation/generation and are not changed afterwards.
  - Modifiers are processed only on equipped devices.
 
-### Implementation
+## Implementation
 
 The modifier subsystem consists of several parts:
  - Modifier Manager - coordinates the whole system, collects and passes events to modifiers.
  - Modifiers Storages - self-registering containers with modifiers.
- - Modifiers themselves - scripts on quest aliases that define how the modifiers work.
+ - Modifiers themselves - scripts on quest aliases in storages. The scripts describe the logic of modifier operation.
  - Configuration - each device has properties for storing configurations of applied modifiers.
- - Patcher - Patcher can also be used to assign modifiers on devices, so it can be referred to this subsystem, although it is not a mandatory part of it.
+ - Patcher - since Patcher is used to assign modifiers on devices, it can be referred to this subsystem, although it is not a mandatory part of it.
  - Modifiers Patcher Presets - parallel scripts on modifier aliases that define the settings by which parameters (DataStr and DataForms) are created when a modifier is added by the Patcher to a device.
- - There are also separate quests, scripts and methods that are scattered throughout the framework and help to collect events for the manager.
+ - There are also separate quests, scripts and methods that are scattered throughout the framework and help to collect events for the Modifier Manager.
 
-#### Modifier Manager
+### Modifier Manager
+
+Modifier Manager is implemented as **UD_ModifierManager_Quest** quest with ```UD_ModifierManager_Script``` script on it.
+
+### Modifiers Storages
+
+To make Modifiers Storage all you need to do is create a quest, bind the ```UD_ModifierStorage``` script to it, and create aliases for the each modifier. See **UD_ModifierSlots_Quest** quest for the reference.
+
+### Base modifier script
+
+All modifier scripts are inherited from the base script ```UD_Modifier```.
+
+### Configuration data 
+
+Each device (in the script ```UD_CustomDevice_RenderScript```) has a special property to store references to modifiers and their configurations.
+
 ```papyrus
-Scriptname UD_ModifierManager_Script extends Quest
-```
-#### Modifiers Storages
-
-```papyrus
-ScriptName UD_ModifierStorage extends Quest
-```
-To make Modifiers Storage all you need to do is create a quest, bind the ```UD_ModifierStorage``` script to it, and add modifiers aliases. See ```UD_ModifierSlots_Quest``` Quest for the reference.
-#### Base modifier script
-
-```papyrus
-Scriptname UD_Modifier extends ReferenceAlias
-```
-
-#### Configuration data 
-```papyrus
-Scriptname UD_CustomDevice_RenderScript extends ObjectReference  
-
-; <...>
-
 Alias[]     Property UD_ModifiersRef          auto
 String[]    Property UD_ModifiersDataStr      auto
 Form[]      Property UD_ModifiersDataForm1    auto
@@ -53,36 +48,84 @@ Form[]      Property UD_ModifiersDataForm4    auto
 Form[]      Property UD_ModifiersDataForm5    auto
 ```
 
-#### Event processing
+This configuration is stored in parallel arrays. A cut of values at one index refers to one modifier.
 
-Almost all events go through a manager that calls the appropriate modifier methods on each device of registered actors. 
+### Event processing
+
+Almost all events go through a Modifier Manager that calls the appropriate modifier methods on each device of registered actors. 
 
 #### Modifier processor list
 
+The modifier script (see ```UD_Modifier```) has event handlers that can be used to receive information about the outside world and generate an appropriate response.
+
 ```papyrus
-Function GameLoaded()
-Function TimeUpdateSecond(Float afTime)
-Function TimeUpdateHour(Float afMult)
-Function Orgasm()
-Function DeviceLocked()
-Function DeviceUnlocked()
-Function MinigameStarted(UD_CustomDevice_RenderScript akMinigameDevice)
-Function MinigameEnded(UD_CustomDevice_RenderScript akMinigameDevice)
-Function WeaponHit(Weapon akWeapon, Float afDamage)
-Function SpellHit(Form akSpell, Float afDamage)
-Function SpellCast(Spell akSpell)
-Function ConditionLoss(Int aiCondition)
-Function StatEvent(String asStatName, Int aiStatValue)
-Function Sleep(Float afDuration, Bool abInterrupted)
-Function ActorAction(Int aiActorAction, Form akSource)
-Function KillMonitor(ObjectReference akVictim, Int aiCrimeStatus)
-Function ItemAdded(Form akItemForm, Int aiItemCount, ObjectReference akSourceContainer, Bool abIsStolen)
-Function ItemRemoved(Form akItemForm, Int aiItemCount, ObjectReference akSourceContainer, Bool abIsStolen)
+Function GameLoaded(UD_CustomDevice_RenderScript akDevice, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function TimeUpdateSeconds(UD_CustomDevice_RenderScript akDevice, Float afGameHoursSinceLastCall, Float afRealSecondsSinceLastCall, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function TimeUpdateHour(UD_CustomDevice_RenderScript akDevice, Float afHoursSinceLastCall, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function Orgasm(UD_CustomDevice_RenderScript akDevice, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function DeviceLocked(UD_CustomDevice_RenderScript akDevice, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function DeviceUnlocked(UD_CustomDevice_RenderScript akDevice, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Bool Function MinigameAllowed(UD_CustomDevice_RenderScript akModDevice, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+    return true
+EndFunction
+
+Function MinigameStarted(UD_CustomDevice_RenderScript akModDevice, UD_CustomDevice_RenderScript akMinigameDevice, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function MinigameEnded(UD_CustomDevice_RenderScript akModDevice, UD_CustomDevice_RenderScript akMinigameDevice,String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function WeaponHit(UD_CustomDevice_RenderScript akDevice, Weapon akWeapon, Float afDamage, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function SpellHit(UD_CustomDevice_RenderScript akDevice, Form akSpell, Float afDamage, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function SpellCast(UD_CustomDevice_RenderScript akDevice, Spell akSpell, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function ConditionLoss(UD_CustomDevice_RenderScript akDevice, Int aiCondition, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function StatEvent(UD_CustomDevice_RenderScript akDevice, String asStatName, Int aiStatValue, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function Sleep(UD_CustomDevice_RenderScript akDevice, Float afDuration, Bool abInterrupted, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function ActorAction(UD_CustomDevice_RenderScript akDevice, Int aiActorAction, Int aiEquipSlot, Form akSource, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function KillMonitor(UD_CustomDevice_RenderScript akDevice, ObjectReference akVictim, Int aiCrimeStatus, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function ItemAdded(UD_CustomDevice_RenderScript akDevice, Form akItemForm, Int aiItemCount, ObjectReference akSourceContainer, Bool abIsStolen, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function ItemRemoved(UD_CustomDevice_RenderScript akDevice, Form akItemForm, Int aiItemCount, ObjectReference akDestContainer, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
+
+Function SkillIncreased(UD_CustomDevice_RenderScript akDevice, String asSkill, Int aiValue, String aiDataStr, Form akForm1, Form akForm2, Form akForm3, Form akForm4, Form akForm5)
+EndFunction
 ```
+
+Since modifiers are external scripts for the device, each time their function is called, you have to pass configuration stored on the device.
 
 ## Custom modifiers
 
-Custom modifier or modifier in general - a type of modifier that is created as a standalone script with a complete logic of reaction to external events. It, like any modifier, can have flexible customization, but, in general, acts according to the same template. On the other hand, this pattern of actions can be very complex, as the script can take into account all possible events, and the outcome is limited only by the developer's imagination.
+Custom modifier or modifier in general - a type of modifier that is created as a standalone script with a complete logic of reaction to external events. Like any modifier it can have flexible customization, but acts in general according to the same template. On the other hand, this pattern of actions can be very complex, as the script can take into account all possible events, and the outcome is limited only by the developer's imagination.
 
 ### List of (custom) modifiers
 
@@ -132,7 +175,7 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#combo-modi
 
 Modifiers based on `UD_Modifier_ComboGeneric` with Triggers and Outcome that defined on device in `DataForm4` and `DataForm5` form arguments. Template aliases defined in `UD_ModifierSlotsGeneric_Quest` are used for `UD_ModifiersRef[]` items.
 
-Below is an example of the definition of such a modifier.
+Below is an example of such a modifier assigned to a device:
 ```papyrus
 UD_ModifiersRef[0]        = <UD_Modifier_ComboGeneric>      ; alias with generic combo modifier script on it 
 UD_ModifiersDataStr[0]    = "DU,50.0,,,,,,1,3,0"            ; 0..6 parameters for the Trigger, all of the following parameters for the Outcome
@@ -145,15 +188,16 @@ UD_ModifiersDataForm5[0]  = <UD_ModOutcome_AddItem>         ; MiscForm with atta
 The `UD_ModTrigger_DeviceEvent` trigger reacts to manipulation of its own device and the first 7 parameters from the `DataStr` (`DU,50.0,,,,,`) along with `DataForm1` are passed to it. This causes the trigger to activate on the `DeviceUnlock` event with a 50% probability. The outcome script will then be called with the remaining arguments from DataStr (`1,3,0`) and `DataForm2`, `DataForm3`. And 1-3 lockpicks will be added to the player's inventory.
 
 #### Usage
-1. Add one of the generic combo modifiers to the device (`CMN1..5` or `CMP1..5` from quest `UD_ModifierSlotsCMB_Quest`)
+
+1. Add one of the generic combo modifiers to the device (`CMN1..5` or `CMP1..5` alias from quest `UD_ModifierSlotsGeneric_Quest`)
 2. Complete the configuration similar to the example above, namely:
-    3. Other properties fill according to the description of the trigger and outcome.
     1. DataFrom4 - Trigger.
     2. DataForm5 - Outcome.
+    3. Other properties fill according to the nature of the Trigger and Outcome.
 
 ### Triggers
 
-The trigger accepts incoming event information from the modification manager and returns either true or false. It can also write some information into DataStr parameters to implement “memory-aware” algorithms. It essentially repeats the work of a regular modifier, but with limited capabilities and with one type of reaction: true/false.
+The trigger accepts incoming event information from the Modifier Manager and returns either true or false. It can also write some information into DataStr parameters to implement “memory-aware” algorithms. It essentially repeats the work of a regular modifier, but with limited capabilities and with one type of reaction: true/false.
 
 #### Implementation
 
@@ -169,9 +213,19 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#triggers
 
 ### Outcomes
 
-The Outcome of a combo modifier is essentially a simple procedure that performs one action according to the passed configuration.
+The Outcome of a combo modifier is essentially a simple procedure that performs action(s) according to the passed configuration (see function ```Outcome```). Outcome is normally only called once per event.
+
+```papyrus
+Function Outcome(UD_Modifier_Combo akModifier, UD_CustomDevice_RenderScript akDevice, String aiDataStr, Form akForm2, Form akForm3)
+EndFunction
+
+Bool Function MinigameAllowed(UD_Modifier_Combo akModifier, UD_CustomDevice_RenderScript akDevice, String aiDataStr, Form akForm2, Form akForm3)
+    Return True
+EndFunction
+```
 
 #### Implementation
+
 Base class for the Outcome is implemented in the file:
 ```papyrus
 Scriptname UD_ModOutcome extends MiscObject
@@ -185,6 +239,7 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#outcomes
 ## Patcher and modifiers
 
 ### MCM Configuration
+
 ```papyrus
 ;/  Variable: UD_ModsMinCap
     If the number of modifiers is less than the specified value, the patcher will try to add more
@@ -217,13 +272,6 @@ Float       Property UD_ModGlobalSeverityShift      = 0.0   Auto Hidden
 Float       Property UD_ModGlobalSeverityDispMult   = 1.0   Auto Hidden
 ```
 
-### Patcher Algorithm
-
-To assing modifiers to the device, the following operations are performed:
-1. Quickly check all modifiers for compatibility. In the basic implementation, the check is rather superficial to speed up the execution. In this step, an upper bound for the number of compatible modifiers is calculated and an array of them is formed. See script `UD_Modifier` and function `PatchModifierFastCheck` for reference.
-2. The array of compatible modifiers is passed to a more detailed analysis. This loop performs a full compatibility check, calculates the probability of addition, and adds the modifier itself. See script `UD_Modifier` and function `PatchModifierCheckAndAdd` for reference. In the basic implementation of this function, the probabilities are adjusted to meet the softcap of the number of modifiers (see `UD_ModsSoftCap`). Provided that this is allowed by the modifier settings (see `UD_Patcher_ModPreset::IsNormalizedProbability`).
-3. If there are not enough modifiers on the device (less than `UD_ModsMinCap`) then step 2 is performed again.
-
 ### Methods to Override
 
 ```papyrus
@@ -233,14 +281,25 @@ Float Function PatchModifierCheckAndAddOverride(UD_CustomDevice_RenderScript akD
 
 ### Presets for the Patcher
 
-In the basic implementation, when Patcher adds a modifier to a device, the most suitable preset is searched and a configuration is generated according to it. The preset is implemented as a script, which is bound to the same quest alias as the modifier script. In total, up to three presets can be bound to an alias. Each preset is a separate trivial script inherited from the base script `UD_Patcher_ModPreset`, which allows you to quickly find and distinguish them from each other in the modifier functions.
+Patcher (```UD_Patcher```) uses presets (```UD_Patcher_ModPreset```) in its work with modifiers. If no presets are defined for a modifier, it will not be used by the Patcher.
+
+When Patcher adds a modifier to a device, the most suitable preset is searched and a configuration is generated according to it. The preset is implemented as a script, which is bound to the same quest alias as the modifier script. Up to three presets can be bound to an alias in total. Each preset is a separate trivial script inherited from the base script `UD_Patcher_ModPreset`, which allows you to quickly find and distinguish them from each other in functions.
+
 ```papyrus
 Scriptname UD_Patcher_ModPreset1 extends UD_Patcher_ModPreset
 Scriptname UD_Patcher_ModPreset2 extends UD_Patcher_ModPreset
 Scriptname UD_Patcher_ModPreset3 extends UD_Patcher_ModPreset
 ```
 
-There are no settings left in the Modifier itself for the Patcher. Therefore, if there are no Preset scripts added to the Modifier alias, it will not be processed by the Patcher.
+### Tags
+
+A list of space-separated tags that reflect the nature of the modifier. Used to resolve possible conflicts during automatic generation.
+Each tag is a short abbreviation. Some tags may be accompanied by a "+" or "-" sign, which reflect the positive or negative effect of the modifier.
+
+For example: 
+- `GOLD+` - the modifier gives gold to the Player. Adding modifiers with `GOLD+` and `GOLD-` tags may cause a conflict.
+- `EVL` - the modifier causes the device to evolve. Modifiers that rely on device removal events may not work properly.
+- `UNQ` - the modifier has a unique (quest) effect. Adding other modifiers with this tag can lead to unpredictable results.
 
 #### Checking and selecting the most suitable preset
 
@@ -373,17 +432,3 @@ The graph below shows the probability densities for random distributions with di
 #### MCM Configuration
 
 The user has access to the preset settings on the MCM page. He can change the applicability, probability and parameters with which the modifier configuration is generated.
-
-### How to avoid modifiers conflicts
-
-TODO: Use a tagging system instead of checking by name.
-
-TODO: Check some tags on every equipped device.
-
-A list of space-separated tags that reflect the nature of the modifier. Used to resolve possible conflicts during automatic generation.
-Each tag is a short abbreviation. Some tags may be accompanied by a "+" or "-" sign, which reflect the positive or negative effect of the modifier.
-
-For example: 
-- `GOLD+` - the modifier gives gold to the Player. Adding modifiers with `GOLD+` and `GOLD-` tags may cause a conflict.
-- `EVL` - the modifier causes the device to evolve. Modifiers that rely on device removal events may not work properly.
-- `UNQ` - the modifier has a unique (quest) effect. Adding other modifiers with this tag can lead to unpredictable results.
