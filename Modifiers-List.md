@@ -1160,13 +1160,298 @@ Conflicts:
 
 ### No killing
 
+Can summon a heavy bondage device after the kill.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   No killing
+NameAlias:  NKL
+Storage:    UD_ModifierSlots_Quest
+Tags:       CMB MAN
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_Kill
+Outcome:        UD_ModOutcome_LockDevice
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       zad_DeviousHeavyBondage, zad_DeviousHobbleSkirt
+
+Modifier configuration
+    DataStr_Easy:    2,25.0,,,,,,1,R
+    DataStr_Ground:  1,25.0,,,,,,1,R
+    DataStr_Hard:    0,100.0,,,,,,1,R
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_NKL_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            15.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     
+    Global tags:     
+```
+</details>
+
 ### No lockpicking
+
+Punishes attempted lock picking.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   No lockpicking
+NameAlias:  NLP
+Storage:    UD_ModifierSlots_Quest
+Tags:       MAN
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_StatEvent
+Outcome:        UD_ModOutcome_LockDevice
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       zad_DeviousHeavyBondage, zad_DeviousHobbleSkirt
+
+Modifier configuration
+    DataStr_Easy:    Locks Picked,2,25.0,,,,,1,R
+    DataStr_Ground:  Locks Picked,1,25.0,,,,,1,R
+    DataStr_Hard:    Locks Picked,0,99.0,,,,,1,R
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_NKL_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            15.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     
+    Global tags:     
+```
+</details>
 
 ### No reading
 
+Keeps you from ruining your eyesight reading books.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   No reading
+NameAlias:  NRE
+Storage:    UD_ModifierSlots_Quest
+Tags:       MAN
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_StatEvent
+Outcome:        UD_ModOutcome_LockDevice
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       zad_DeviousBlindfold
+
+Modifier configuration
+    DataStr_Easy:    Skill Book Read,3,10.0,0,,,,1,R
+    DataStr_Ground:  Skill Book Read,2,25.0,0,,,,1,R
+    DataStr_Hard:    Skill Book Read,0,99.0,1,,,,1,R
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_NRE_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            15.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     
+    Global tags:     
+```
+</details>
+
 ### No stealing
 
+Punishes attempted stealing.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   No Stealing
+NameAlias:  NST
+Storage:    UD_ModifierSlots_Quest
+Tags:       MAN
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_ItemObtain
+Outcome:        UD_ModOutcome_LockDevice
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       zad_DeviousBondageMittens, zad_DeviousHeavyBondage
+
+Modifier configuration
+    DataStr_Easy:    1,10,10,24,1,,,1,R
+    DataStr_Ground:  1,25,25,12,1,,,1,R
+    DataStr_Hard:    1,50,50,8,1,,,1,R
+
+    DataForm1:       UD_Modifier_NST_Form1Vars
+    DataForm2:       UD_Modifier_NKL_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            15.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     
+    Global tags:     
+```
+</details>
+
 ### Poisonous
+
+Device is coated with a weak venom that causes an unpleasant burning sensation on the skin.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Poisonous
+NameAlias:  POIS
+Storage:    UD_ModifierSlots_Quest
+Tags:       DMG SPELL
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_CastSpell
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    4,10,10,1,,,,
+    DataStr_Ground:  2,20,20,1,,,,
+    DataStr_Hard:    0,30,20,1,,,,
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_POIS_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            15.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     DMG
+    Global tags:     
+```
+</details>
 
 ### Regeneration over time
 
@@ -1534,9 +1819,123 @@ Conflicts:
 
 ### Silencer
 
+Punishes the use of voice.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Silencer
+NameAlias:  SIL
+Storage:    UD_ModifierSlots_Quest
+Tags:       CMB MAN VOICE
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_CombatEvent
+Outcome:        UD_ModOutcome_AddItem
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       zad_DeviousGag
+
+Modifier configuration
+    DataStr_Easy:    VF,05.0,,,,,,1,R
+    DataStr_Ground:  VF,25.0,,,,,,1,R
+    DataStr_Hard:    VF,99.0,,,,,,1,R
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_SIL_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            15
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     
+    Global tags:     
+```
+</details>
+
 ### Sweet roll thief
 
 ### Temporary blocked
+
+Temporarily blocks attempts to get out of the device.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Temporary blocked
+NameAlias:  TBL
+Storage:    UD_ModifierSlots_Quest
+Tags:       GAME
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_BlockMinigame
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       zad_DeviousGag
+
+Modifier configuration
+    DataStr_Easy:    0,50,20,0,,,,B,0
+    DataStr_Ground:  2,20,20,0,,,,B,0
+    DataStr_Hard:    4,10,10,0,,,,B,0
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            5
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     GAME
+    Global tags:     
+```
+</details>
 
 ### Wake up surprise
 
