@@ -346,6 +346,63 @@ Conflicts:
 
 ### Corrosion over time
 
+This device loses its durability over time.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Corrosion over time
+NameAlias:  TCOR
+Storage:    UD_ModifierSlots_Quest
+Tags:       ESC COR
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_DecreaseDurability
+
+Parameters:
+    see Trigger and Outcome description
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,100,,,,,,1,S,15,30
+    DataStr_Ground:  0,100,,,,,,1,S,5,15
+    DataStr_Hard:    0,50,,,,,,1,S,3,5
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            10.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.20
+    
+Conflicts:
+    Device tags:     MREG REG COR MCOR
+    Global tags:     
+```
+</details>
+
 ### Demanding
 
 Wearer have to pay for every escape attempt
@@ -437,11 +494,170 @@ Parameters:
 
 ### Evolution on orgasm
 
+The device may evolve after the wearer experiences an orgasm.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Corrosion over time
+NameAlias:  OEV
+Storage:    UD_ModifierSlots_Quest
+Tags:       EVL
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_Orgasm
+Outcome:        UD_ModOutcome_Evolution
+
+Parameters:
+    see Trigger and Outcome description
+```
+</details>
+
 ### Exploration
+
+To interact with the device, you need to explore new locations.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Exploration
+NameAlias:  EXPL
+Storage:    UD_ModifierSlots_Quest
+Tags:       GAME
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_StatEvent
+Outcome:        UD_ModOutcome_BlockMinigame
+
+Parameters:
+    see Trigger and Outcome description
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       zad_DeviousBoots
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    Locations Discovered,0,100,,,,,B,24,1
+    DataStr_Ground:  Locations Discovered,0,100,,,,,B,4,1
+    DataStr_Hard:    Locations Discovered,0,100,,,,,B,0.5,1
+
+    DataForm1:       
+    DataForm2:       UD_Modifier_NKL_Form2Vars
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             False
+    
+Probability
+    Base:            5.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.20
+    
+Conflicts:
+    Device tags:     GAME
+    Global tags:     
+```
+</details>
 
 ### Enchantment
 
+Adds magical enhancement (or penalty) to the wearer.
+
+```
+Script:     UD_Modifier_AddSpell
+NameFull:   Enchantment
+NameAlias:  ENCH
+Storage:    UD_ModifierSlots_Quest
+Tags:       
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Parameters in DataStr:
+
+Form arguments:
+    Form1   Spell       A spell to be added to the wearer
+    
+    Form2   Spell       (optional) A spell to be added to the wearer
+    
+    Form3   Spell       (optional) A spell to be added to the wearer
+```
+</details>
+
 ### Get Drunk
+
+This device materializes alcohol magically from time to time.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Get Drunk
+NameAlias:  ALCO
+Storage:    UD_ModifierSlots_Quest
+Tags:       
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_AddItem
+
+Parameters:
+    see Trigger and Outcome description
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       zad_DeviousGag, zad_DeviousHood
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    4,10,1,1,,,,1,1,1
+    DataStr_Ground:  1,10,10,1,,,,1,1,1
+    DataStr_Hard:    0,25,25,1,,,,1,1,1
+
+    DataForm1:       
+    DataForm2:       AlcoholicDrinksList
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            10.0
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.20
+    
+Conflicts:
+    Device tags:     GAME
+    Global tags:     
+```
+</details>
 
 ### Loose
 
@@ -693,7 +909,193 @@ Conflicts:
 
 ### Mass regeneration on orgasm
 
+The device can restore the durability of every other devices when the wearer has an orgasm
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Mass regeneration on orgasm
+NameAlias:  OMREG
+Storage:    UD_ModifierSlots_Quest
+Tags:       REG MREG
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_Orgasm
+Outcome:        UD_ModOutcome_RestoreDurability
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,25,5,,,,,1,ALL,5,15
+    DataStr_Ground:  0,50,10,,,,,1,ALL,10,30
+    DataStr_Hard:    0,100,0,,,,,1,ALL,50,100
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            5.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     MREG MCOR
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #2</b></summary>
+
+```
+    Preset Name:     Plugs
+    Preffered:       zad_DeviousPlug
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,25,5,,,,,1,ALL,10,20
+    DataStr_Ground:  0,50,10,,,,,1,ALL,30,50
+    DataStr_Hard:    0,100,0,,,,,1,ALL,70,150
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            15.0
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     MREG MCOR
+```
+</details>
+
 ### Mass regeneration over time
+
+The device can restore the durability of every other devices every hour.
+
+```
+Script:     UD_Modifier_ComboPreset
+NameFull:   Mass regeneration over time
+NameAlias:  TMREG
+Storage:    UD_ModifierSlots_Quest
+Tags:       REG MREG
+```
+<details>
+  <summary><b>Configuration</b></summary>
+  
+```
+Trigger:        UD_ModTrigger_TimeHour
+Outcome:        UD_ModOutcome_RestoreDurability
+
+Parameters:
+    
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #1</b></summary>
+
+```
+    Preset Name:     General
+    Preffered:       
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,50,,,,,,1,A,10,30
+    DataStr_Ground:  0,100,,,,,,1,A,30,60
+    DataStr_Hard:    0,100,,,,,,1,A,70,150
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            5.0
+    IsNormalized:    True
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     MREG MCOR
+```
+</details>
+
+<details>
+  <summary><b>Patcher preset #2</b></summary>
+
+```
+    Preset Name:     Ebony Devices
+    Preffered:       ArmorMaterialEbony
+    Forbidden:       
+
+Modifier configuration
+    DataStr_Easy:    0,50,,,,,,1,A,30,60
+    DataStr_Ground:  0,100,,,,,,1,A,60,120
+    DataStr_Hard:    0,100,,,,,,1,A,120,250
+
+    DataForm1:       
+    DataForm2:       
+    DataForm3:       
+    DataForm4:       
+    DataForm5:       
+
+Applied to
+    Player:          True
+    NPC:             True
+    
+Probability
+    Base:            10.0
+    IsNormalized:    False
+    
+    Severity:        0.0
+    Dispersion:      0.3
+    
+Conflicts:
+    Device tags:     REG MREG COR MCOR
+    Global tags:     MREG MCOR
+```
+</details>
 
 ### Midas
 
@@ -1606,6 +2008,59 @@ Parameters (DataStr):
 ```
 </details>
 
+### On Skill Increase
+
+It triggers on player's skill increase.
+ 
+```
+Script:     UD_ModTrigger_SkillIncrease
+NameFull:   On Skill Increase
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```  
+Parameters in DataStr:
+    [0]     String      Skill name (for skill names see https://ck.uesp.net/wiki/Actor_Value)
+                            OneHanded
+                            TwoHanded
+                            Marksman (Archery)
+                            Block
+                            Smithing
+                            HeavyArmor
+                            LightArmor
+                            Pickpocket
+                            Lockpicking
+                            Sneak
+                            Alchemy
+                            Speechcraft (Speech)
+                            Alteration
+                            Conjuration
+                            Destruction
+                            Illusion
+                            Restoration
+                            Enchanting
+
+    [1]     Int         (optional) Minimum delta to trigger
+                        Default value: 0
+
+    [2]     Float       (optional) Base probability to trigger on event (in %)
+                        Default value: 100.0%
+
+    [3]     Float       (optional) Probability to trigger that is proportional to the accumulated value (delta)
+                        Default value: 0.0%
+
+    [4]     Int         (optional) Repeat
+                        Default value: 0 (False)
+
+    [5]     Int         (script) Accumulated value (delta)
+
+Example:
+    Destruction,,,,1    It triggers on every increase of the magic skill of Destruction
+    OneHanded,3,50      It triggers once with a 50% chance on OneHanded skill increase starting from the third increase
+```
+</details>
+
 ### On Sleep
 
 It triggers with a given chance after sleep.
@@ -1635,7 +2090,6 @@ Parameters in DataStr:
                     Default value: 0 (False)
 ```
 </details>
-
 
 ### On Spell Cast
 
@@ -1712,6 +2166,42 @@ Example:
 ```
 </details>
 
+### On Stance
+
+It triggers with a given chance while actor uses specific stance or movement style
+
+```
+Script:     UD_ModTrigger_Stance
+NameFull:   On Stance
+```
+
+<details><summary><b>Configuration</b></summary>
+
+```
+Parameters in DataStr:
+    [0]     String      Stance (one or combination):
+                            RN or Running
+                            SP or Sprinting
+                            SN or Sneaking
+                            TP or Trespassing
+                            WD or WeaponDrawn
+
+    [1]     Float       (optional) Minimum duration in seconds
+                        Default value: 0.0 sec
+
+    [2]     Float       (optional) Probability to trigger per second of the stance duration
+                        Default value: 0.0%
+
+    [3]     Int         (optional) Reset duration on new stance. If false then duration is accumulated for all periods of taking the stance
+                        Default value: 1 (True)
+
+    [4]     Int         (optional) Repeat
+                        Default value: 0 (False)
+
+    [5]     Float       (script) Accumulated duration (in seconds)
+```
+</details>
+
 
 ### On Statistics Change
 
@@ -1723,38 +2213,41 @@ Full list of stats you can find there: https://ck.uesp.net/wiki/ListOfTrackedSta
   <summary>List of tested stats</summary>
 
 ```
-    asStatName                          aiStatValue
-Locations Discovered                    (total number)
-Quests Completed                        (total number of completed quests)
-Skill Increases                         <Actor Value IDs> (https://ck.uesp.net/wiki/ActorValueInfo_Script#Actor_Value_IDs)
-Whiterun Bounty                         <Bounty Value>
-Locks Picked                            (total number)
-Misc Objectives Completed               (total number)
-Skill Book Read                         (total number)
-Armor Made                              (total number)
-Dungeons Cleared                        (total number)
-Locations Discovered                    (total number)
-Most Gold Carried                       (subj)
-Level Increases                         (current accepted level)
-Weapons Made                            (total number)
-Armor Made                              (total number)
-Pockets Picked                          (total number of items, and 1 gold counts as 1 item)
+Stats:
+        asStatName                          aiStatValue
+
+WORKS:
+    Locations Discovered                    (total number)
+    Quests Completed                        (total number of completed quests)
+    Whiterun Bounty                         <Bounty Value>
+    Locks Picked                            (total number)
+    Misc Objectives Completed               (total number)
+    Skill Book Read                         (total number)
+    Armor Made                              (total number)
+    Dungeons Cleared                        (total number)
+    Most Gold Carried                       (subj)
+    Level Increases                         (current accepted level)
+    Weapons Made                            (total number)
+    Armor Made                              (total number)
+    Pockets Picked                          (total number of items, and 1 gold counts as 1 item)
+
+WORKS BUT USELESS:
+    Skill Increases                         <Skill value> (it is useless without skill name, use UD_ModTrigger_SkillIncrease instead)
 
 IT JUST WORKS (nope)
-
-Weapons Improved                        NOPE
-Training Sessions                       NOPE
-Potions Used                            NOPE
-Food Eaten                              NOPE
-Ingredients Harvested                   NOPE
-Ingredients Eaten                       NOPE
-Persuasions                             NOPE
-Hours Waiting                           NOPE
-Times Shouted                           NOPE
-Gold Found                              NOPE
-Murders                                 NOPE
-Assaults                                PROBABLY NOT
-Bunnies Slaughtered                     NOPE
+    Weapons Improved                        NOPE
+    Training Sessions                       NOPE
+    Potions Used                            NOPE
+    Food Eaten                              NOPE
+    Ingredients Harvested                   NOPE
+    Ingredients Eaten                       NOPE
+    Persuasions                             NOPE
+    Hours Waiting                           NOPE
+    Times Shouted                           NOPE
+    Gold Found                              NOPE
+    Murders                                 NOPE
+    Assaults                                PROBABLY NOT
+    Bunnies Slaughtered                     NOPE
 ```
 </details>
 
