@@ -2070,7 +2070,7 @@ Example:
 
 Triggers used in compound modifiers.
 
-The first 7 parameters from the `DataStr` and `DataForm3` are used to configure the triggers.
+The first 7 parameters from the `DataStr` and `DataForm1` are used to configure the triggers.
 
 ### On Combat Event
 
@@ -2201,7 +2201,7 @@ Parameters (DataStr):
     [6]     Float       (script) Device locked time in the moment of the last trigger (ingame hours)
 
 Form arguments:
-    Form3               FormList, Form or Keyword to filter demanded items
+    Form1               FormList, Form or Keyword to filter demanded items
     
 Example:
     
@@ -2241,11 +2241,11 @@ Parameters (DataStr):
     [6]     Float       (script) Timestamp of the last trigger
 
 Form arguments:
-    Form3               FormList, Form or Keyword to filter obtained items
+    Form1               FormList, Form or Keyword to filter obtained items
 
 Example:
     DataStr = 1,100,0,24        
-    Form3   = FoodSweetroll     It will be 100% triggered when wearer receives a Sweet Roll, 
+    Form1   = FoodSweetroll     It will be 100% triggered when wearer receives a Sweet Roll, 
                                 but not more than once every 24 hours
 ```
 </details>
@@ -2779,7 +2779,7 @@ Example:
 
 Outcomes used in compound modifiers.
 
-The parameters after the 7th from the `DataStr` string and `DataForm4`, `DataForm5` are used to configure the outcomes.
+The parameters after the 7th (8th+) from the `DataStr` string and `DataForm2`, `DataForm3` are used to configure the outcomes.
 
 ### Activate Device(s)
 
@@ -2806,9 +2806,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
     [+2]    String      (optional) Selection method for the devices in list akForm4
 
 Form arguments:
-    Form4               Single device keyword to activate or FormList with keywords.
+    Form2               Single device keyword to activate or FormList with keywords.
     
-    Form5               Single device keyword to activate or FormList with keywords.
+    Form3               Single device keyword to activate or FormList with keywords.
 
 Example:
     ,,,,,,,1,FIRST      One device will be activated. The first suitable device from the list in Form4 will be selected by its keyword, 
@@ -2845,7 +2845,7 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                         Default value: [+2]
 
 Form arguments:
-    Form4               If not None then it is used as currency to add
+    Form2               If not None then it is used as currency to add
     
 Example:
     GoldVaue = A + B * <level>
@@ -2876,16 +2876,16 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                         Default value: 0 (False)
 
 Form arguments:
-    Form4               Single item to add or FormList with items.
+    Form2               Single item to add or FormList with items.
     
-    Form5               Single item to add or FormList with items.
+    Form3               Single item to add or FormList with items.
 
 Example:
     DataStr = ,,,,,,,,1         
-    DataForm4 = <Lockpick>          Adds 1 lockpick to inventory
+    DataForm2 = <Lockpick>          Adds 1 lockpick to inventory
 
     DataStr = ,,,,,,,0,0,1         
-    DataForm4 = <Health Potion>     Forces to drink health potion from inventory (if it exists)
+    DataForm2 = <Health Potion>     Forces to drink health potion from inventory (if it exists)
 ```
 </details>
 
@@ -2943,9 +2943,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
     None
 
 Form arguments:
-    Form4               Spell to cast or FormLists with spells
+    Form2               Spell to cast or FormLists with spells
     
-    Form5               Spell to cast or FormLists with spells
+    Form3               Spell to cast or FormLists with spells
 
 Example:
 ```
@@ -2980,9 +2980,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                         Default value: [+2]
 
 Form arguments:
-    Form4               Single device keyword to corrode or FormList with keywords (may be None if SELF or ALL selection method is used).
+    Form2               Single device keyword to corrode or FormList with keywords (may be None if SELF or ALL selection method is used).
     
-    Form5               Single device keyword to corrode or FormList with keywords (may be None if SELF or ALL selection method is used).
+    Form3               Single device keyword to corrode or FormList with keywords (may be None if SELF or ALL selection method is used).
 
 Example:
 ```
@@ -3004,9 +3004,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
     None
 
 Form arguments:
-    Form4               Device in to which will current device evolve. In case formlist provided, random device from it will be used.
+    Form2               Device in to which will current device evolve. In case formlist provided, random device from it will be used.
 
-    Form5               Device in to which will current device evolve. In case formlist provided, random device from it will be used.
+    Form3               Device in to which will current device evolve. In case formlist provided, random device from it will be used.
 
 Example:
         
@@ -3038,9 +3038,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
     [+2]    String      (optional) Selection method for the devices in list akForm5
 
 Form arguments:
-    Form4               Single device to manifest or FormList with devices.
+    Form2               Single device to manifest or FormList with devices.
     
-    Form5               Single device to manifest or FormList with devices.
+    Form3               Single device to manifest or FormList with devices.
 
 Example:
     1,L         Method UDCDmain::ManifestDevices will be called with given number of devices to lock
@@ -3068,9 +3068,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                         Default value: -1 (Ignore)
 
 Form arguments:
-    Form4               Quest to start or FormList with quests
+    Form2               Quest to start or FormList with quests
     
-    Form5               Quest to start or FormList with quests
+    Form3               Quest to start or FormList with quests
 ```
 </details>
 
@@ -3094,9 +3094,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                         Default value: [+0]
 
 Form arguments:
-    Form4               Single item to remove or FormList with items.
+    Form2               Single item to remove or FormList with items.
 
-    Form5               Single item to remove or FormList with items.
+    Form3               Single item to remove or FormList with items.
 
 Example:
 ```
@@ -3131,8 +3131,8 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                     Default value: [+2]
 
 Form arguments:
-    Form4           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
-    Form5           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
+    Form2           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
+    Form3           Single device keyword to regenerate or FormList with keywords (may be None if SELF or ALL selection method is used).
 
 Example:
 ```
@@ -3156,9 +3156,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
                     Default value: 0 (False)
 
 Form arguments:
-    Form4           Scene to play or FormList with scenes
+    Form2           Scene to play or FormList with scenes
     
-    Form5           Scene to play or FormList with scenes
+    Form3           Scene to play or FormList with scenes
 ```
 </details>
 
@@ -3187,9 +3187,9 @@ Parameters in DataStr (indices relative to DataStrOffset property):
     [+2]    String      (optional) Selection method for the keywords in list akForm5
 
 Form arguments:
-    Form4               Single device keyword to remove or FormList with keywords.
+    Form2               Single device keyword to remove or FormList with keywords.
     
-    Form5               Single device keyword to remove or FormList with keywords.
+    Form3               Single device keyword to remove or FormList with keywords.
 
 Example:
 ```
