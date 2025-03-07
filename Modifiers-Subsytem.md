@@ -366,7 +366,7 @@ Float       Property BaseProbability            = 100.0 Auto
 /;
 Bool        Property IsNormalizedProbability    = True  Auto
 ```
-`IsNormalizedProbability` property is responsible for the fact that as the total number of modifiers in the library increases, the probability of adding each of them (with this flag) will decrease, so that the total number of modifiers on the device remains close to the softcap.
+`IsNormalizedProbability` feature decreases the effective probability of adding a modifier when the total number of available modifiers increases.
 
 #### Generating modifier parameters
 
