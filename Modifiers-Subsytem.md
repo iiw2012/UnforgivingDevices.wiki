@@ -363,11 +363,13 @@ String[]    Property RequiredDeviceModTags              Auto
 Float       Property BaseProbability            = 100.0 Auto
 
 ;/  Variable: IsNormalizedProbability
-    Indicates that the probability is normalized to the allowed number of modifiers (softcap)
+    Indicates that the probability is normalized to the allowed number of modifiers
 /;
 Bool        Property IsNormalizedProbability    = True  Auto
 ```
-`IsNormalizedProbability` feature decreases the effective probability of adding a modifier when the total number of available modifiers increases.
+
+> [!TIP]
+> For example, to make a modifier that will always appear on suitable devices, you need to set `IsNormalizedProbability` to False and `BaseProbability` to 100.0%.
 
 ### Generating modifier parameters
 
