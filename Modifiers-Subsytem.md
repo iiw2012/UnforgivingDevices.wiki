@@ -238,23 +238,18 @@ See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#outcome-sc
 
 ## Patcher and modifiers
 
-### MCM Configuration
+### Patcher MCM Configuration
 
 ```papyrus
-;/  Variable: UD_ModsMinCap
-    If the number of modifiers is less than the specified value, the patcher will try to add more
+;/  Variable: UD_ModsMin
+    Minimum number of mods added by the Patcher
 /;
-Int         Property UD_ModsMinCap          =    2    Auto Hidden
+Int         Property UD_ModsMin             =    1    Auto Hidden
 
-;/  Variable: UD_ModsSoftCap
-    Soft cap for the number of modifiers added by the patcher (the actual number of mods may slightly exceed this value)
+;/  Variable: UD_ModsMax
+    Maximum number of mods added by the Patcher
 /;
-Int         Property UD_ModsSoftCap         =    4    Auto Hidden
-
-;/  Variable: UD_ModsHardCap
-    Hard cap for the number of modifiers added by the patcher (when this value is reached, the patcher stops adding mods)
-/;
-Int         Property UD_ModsHardCap         =    99   Auto Hidden
+Int         Property UD_ModsMax             =    4    Auto Hidden
 
 ;/  Variable: UD_ModGlobalProbabilityMult
     Multplier that affects probability to add each modifier 
@@ -270,13 +265,12 @@ Float       Property UD_ModGlobalSeverityShift      = 0.0   Auto Hidden
     The value by which the severity dispersion of each modifier is multiplied
 /;
 Float       Property UD_ModGlobalSeverityDispMult   = 1.0   Auto Hidden
-```
 
-### Methods to Override
-
-```papyrus
-Bool Function PatchModifierFastCheckOverride(UD_CustomDevice_RenderScript akDevice)
-Float Function PatchModifierCheckAndAddOverride(UD_CustomDevice_RenderScript akDevice)
+;/  Variable: UD_ModAddToTest
+    This modifier (specified by alias name) will be added to the device to be processed by the patcher.
+    After attempting to add, the value will be reset.
+/;
+String      Property UD_ModAddToTest                = ""    Auto Hidden
 ```
 
 ### Presets for the Patcher
@@ -291,6 +285,13 @@ Scriptname UD_Patcher_ModPreset2 extends UD_Patcher_ModPreset
 Scriptname UD_Patcher_ModPreset3 extends UD_Patcher_ModPreset
 ```
 
+#### Methods to Override
+
+```papyrus
+Int Function CheckDeviceCompatibility(UD_CustomDevice_RenderScript akDevice, Bool abCheckWearer = True)
+Float Function GetProbability(UD_CustomDevice_RenderScript akDevice, Float afNormMult, Float afGlobalProbabilityMult)
+```
+
 ### Tags
 
 A list of space-separated tags that reflect the nature of the modifier. Used to resolve possible conflicts during automatic generation.
@@ -300,19 +301,23 @@ For example:
 - `GOLD+` - the modifier gives gold to the Player. Adding modifiers with `GOLD+` and `GOLD-` tags may cause a conflict.
 - `EVL` - the modifier causes the device to evolve. Modifiers that rely on device removal events may not work properly.
 - `UNQ` - the modifier has a unique (quest) effect. Adding other modifiers with this tag can lead to unpredictable results.
+See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#used-tags
 
 ### Checking and selecting the most suitable preset
 
-See `UD_Patcher_ModPreset` and function `Int Function CheckDevice(UD_CustomDevice_RenderScript akDevice)` for the reference.
-
 Several filters are used to discard incompatible presets and select the best of the remaining:
-1. Checking that the preset is for the player's device, the NPC's device, or both
-2. Checking for the forbidden types of devices defined by keywords.
-3. Checking for the conflicted tags from modifiers already assigned to the patched device.
-4. Checking for the conflicted tags from modifiers on all worn devices.
-5. Checking for the favorable types of devices defined by keywords. If any of the favored device types are specified, the preset becomes exclusive for that device type. And this preset becomes more favored than other presets if there are any.
-6. Checking for required tags on existed modifiers.
-
+1. Checking all modifiers that compatible with the device (keywords and tags restriction from existed modifiers).
+```papyrus
+Bool Function CheckModifierCompatibility(String[] aasForbiddenModTags)
+```
+2. Finding the most suitable preset for each modifier
+```papyrus
+UD_Patcher_ModPreset Function GetCompatiblePatcherPreset(UD_CustomDevice_RenderScript akDevice, Bool abCheckWearer = True)
+```
+3. Checking if the preset is compatible with tags (from existing modifiers) on the device or wearer
+```papyrus
+Int Function CheckTagsCompatibility(String[] aasDeviceModsTags, String[] aasWearerModsTags)
+```
 All these settings are stored in public properties that could be configured in plugin.
 ```papyrus
 ;/  Variable: ApplicableToNPC
@@ -350,11 +355,7 @@ String[]    Property ConflictedGlobalModTags            Auto
 /;
 String[]    Property RequiredDeviceModTags              Auto
 ```
-
-#### Probability to assigning a modifier
-
-After compatibility checks each modifier has an element of chance that it will be added or not.
-
+4. We get the probability of addition for each remaining preset. Summarize all probabilities and randomly select from the resulting array.
 ```papyrus
 ;/  Variable: BaseProbability
     Base probability of applying this modifier
