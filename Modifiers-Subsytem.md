@@ -301,7 +301,7 @@ For example:
 - `EVL` - the modifier causes the device to evolve. Modifiers that rely on device removal events may not work properly.
 - `UNQ` - the modifier has a unique (quest) effect. Adding other modifiers with this tag can lead to unpredictable results.
 
-#### Checking and selecting the most suitable preset
+### Checking and selecting the most suitable preset
 
 See `UD_Patcher_ModPreset` and function `Int Function CheckDevice(UD_CustomDevice_RenderScript akDevice)` for the reference.
 
@@ -368,7 +368,7 @@ Bool        Property IsNormalizedProbability    = True  Auto
 ```
 `IsNormalizedProbability` feature decreases the effective probability of adding a modifier when the total number of available modifiers increases.
 
-#### Generating modifier parameters
+### Generating modifier parameters
 
 After the modifier has passed all the checks with a certain preset, it is needed to generate the parameters with which it will be present on the device. For this purpose, the preset has several properties.
 ```papyrus
@@ -410,7 +410,7 @@ For each parameter in `DataStr` values are generated in the range given by those
 
 A normal distribution is also used to select the parameters of the `Form` type. It is assumed that `FormN_Variants` contains possible variants ordered by increasing diffculty.
 
-#### Normally Distributed Values
+### Normally Distributed Values
 
 The parameters of the normal distribution are set in the properties below
 
@@ -429,6 +429,6 @@ The graph below shows the probability densities for random distributions with di
 
 ![image](https://github.com/user-attachments/assets/38c42acb-2c64-4626-a994-7fa2ba7689ea)
 
-#### MCM Configuration
+### MCM Configuration
 
 The user has access to the preset settings on the MCM page. He can change the applicability, probability and parameters with which the modifier configuration is generated.
