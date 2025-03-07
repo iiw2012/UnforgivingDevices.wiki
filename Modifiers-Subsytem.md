@@ -209,7 +209,7 @@ Every Trigger should be placed on unique MiscObject in esp.
 
 #### List of Triggers
 
-See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#triggers
+See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#trigger-scripts
 
 ### Outcomes
 
@@ -234,7 +234,7 @@ Every Outcome should be placed on unique MiscObject in esp.
 
 #### List of Outcomes
 
-See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#outcomes
+See https://github.com/iiw2012/UnforgivingDevices/wiki/Modifiers-List#outcome-scripts
 
 ## Patcher and modifiers
 
