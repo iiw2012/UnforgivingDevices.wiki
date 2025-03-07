@@ -311,7 +311,7 @@ Several filters are used to discard incompatible presets and select the best of 
 3. Checking for the conflicted tags from modifiers already assigned to the patched device.
 4. Checking for the conflicted tags from modifiers on all worn devices.
 5. Checking for the favorable types of devices defined by keywords. If any of the favored device types are specified, the preset becomes exclusive for that device type. And this preset becomes more favored than other presets if there are any.
-6. Checking for required tags on existed modifiers. Even if the necessary tags are not found, the Patcher will make another attempt to add this modifier in the last pass.
+6. Checking for required tags on existed modifiers.
 
 All these settings are stored in public properties that could be configured in plugin.
 ```papyrus
